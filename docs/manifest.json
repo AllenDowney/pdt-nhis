@@ -1,6 +1,7 @@
 {
  "pdt_version": "0.1.0",
  "inputs_sha256": "63f23c6d09703613a448a9a697f3706e5a54c842b408c9b42f89d8cdfe356ea9",
+ "generator_sha256": "9ccfde4fa108cb2b4d7e1cdf675082febafe78bc8e89a2be78db6a98e3a26059",
  "dataset": "nhis",
  "files": [
   ".nojekyll",
@@ -49,7 +50,6 @@
   "variables/adult/NERVOUS_A.html",
   "variables/adult/PHQCAT_A.html",
   "variables/adult/PHSTAT_A.html",
-  "variables/adult/POVRATTC_A%402019.html",
   "variables/adult/POVRATTC_A.html",
   "variables/adult/PPSU.html",
   "variables/adult/PSTRAT.html",
@@ -74,6 +74,7 @@
   "variables/person/PHSTAT.html",
   "variables/samadult/AGE_P.html",
   "variables/samadult/ALCSTAT.html",
+  "variables/samadult/ANX_1.html",
   "variables/samadult/ASIEFFRT.html",
   "variables/samadult/ASIHOPLS.html",
   "variables/samadult/ASINERV.html",
@@ -82,6 +83,7 @@
   "variables/samadult/ASISLEEP.html",
   "variables/samadult/ASIWTHLS.html",
   "variables/samadult/BMI.html",
+  "variables/samadult/DEP_1.html",
   "variables/samadult/FMX.html",
   "variables/samadult/FPX.html",
   "variables/samadult/HHX.html",
@@ -91,6 +93,7 @@
   "variables/samadult/RACERPI2.html",
   "variables/samadult/R_MARITL.html",
   "variables/samadult/SEX.html",
+  "variables/samadult/SMKSTAT2.html",
   "variables/samadult/SRVY_YR.html",
   "variables/samadult/WTFA_SA.html"
  ]
