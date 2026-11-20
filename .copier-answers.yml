@@ -1,8 +1,9 @@
 # Changes here will be overwritten by Copier; do not edit by hand.
-_commit: v0.1.0
+_commit: v0.2.0
 _src_path: /home/downey/PublicDataToolkit
 citation: National Center for Health Statistics. National Health Interview Survey,
     <year>. Public-use data file and documentation. https://www.cdc.gov/nchs/nhis/documentation/index.html.
+copyright_holder: Allen Downey
 dataset_id: nhis
 dataset_url: https://www.cdc.gov/nchs/nhis/index.html
 description: NCHS's annual household interview survey of the health of the US civilian
