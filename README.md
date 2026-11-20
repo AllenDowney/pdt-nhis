@@ -21,7 +21,11 @@ Across the 2019 redesign, variables are linked only where NCHS says the question
 
 ## Terms of use
 
-The terms are the NCHS Data User Agreement, https://www.cdc.gov/nchs/policy/data-user-agreement.html. It limits the data to statistical reporting and analysis, and forbids any attempt to identify a person, linking to identifiable data, and research on re-identification. It says nothing about redistribution. A person hasn't decided the terms yet, so nothing built from this repo may ship (STANDARD.md §8). [`dataset.yaml`](dataset.yaml) quotes the agreement.
+The terms are the NCHS Data User Agreement, https://www.cdc.gov/nchs/policy/data-user-agreement.html. It limits the data to statistical reporting and analysis, and forbids any attempt to identify a person, linking to identifiable data, and research on re-identification. It says nothing about redistribution. Allen Downey reviewed the terms on 2026-11-20: the metadata, the documentation and the common-format data ship, with this notice:
+
+> Source: National Center for Health Statistics, National Health Interview Survey, public-use data files. Use is subject to the NCHS Data User Agreement (https://www.cdc.gov/nchs/policy/data-user-agreement.html): the data may be used only for statistical reporting and analysis, and users must not attempt to identify any person or link the data to identifiable data.
+
+[`dataset.yaml`](dataset.yaml) quotes the agreement.
 
 ## How to get the data
 
