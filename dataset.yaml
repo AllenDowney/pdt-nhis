@@ -3,6 +3,7 @@
 standard_version: "0.1"
 id: nhis
 kind: survey   # STANDARD.md §2.1: survey, administrative or portal
+domain: health   # STANDARD.md §2.1: broad subject area, for exports and catalogs
 title: "National Health Interview Survey (NHIS)"
 publisher:
   name: "National Center for Health Statistics (NCHS), CDC"
