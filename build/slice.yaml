@@ -109,9 +109,10 @@ eras:
 flags:
   IMPINCFLG_A: {imputes: INCTOTAL_A}
 
-# Links across the 2019 redesign that NCHS's evaluation of it states item by item
-# (source nhis-2019-redesign-evaluation, "Questionnaire changes between 2018 and 2019").
-# Every other variable stays unlinked across 2019.
+# Links that NCHS states. Across the 2019 redesign, from its evaluation of it item by item
+# (source nhis-2019-redesign-evaluation, "Questionnaire changes between 2018 and 2019"); every
+# other variable stays unlinked across 2019. Within an era, where NCHS renames a variable and says
+# how (`source` names the document; the default is the evaluation).
 publisher_links:
   - from: {release: "2018", table: samadult, name: SMKSTAT2}
     to: {release: "2019", table: adult, name: SMKCIGST_A}
@@ -140,3 +141,12 @@ publisher_links:
       As for depression, the question moved from the end of the interview (AFD) to the start of
       the mental health questions. NCHS judged that the 2018-2019 difference in the worry
       indicator may be partly due to the questionnaire redesign.
+  - from: {release: "2020", table: adult, name: EDUC_A}
+    to: {release: "2021", table: adult, name: EDUCP_A}
+    relations: [renamed, codes_changed, labels_changed]
+    source: nhis-2021-survey-description
+    location: "Education, p. 103"
+    quote: "The variable EDUCP_A describes the highest educational attainment of the Sample Adult, top-coded to combine professional school degree (e.g., MD, DDS, DVM, JD) with doctoral degree (e.g., PhD, EdD)."
+    note: >
+      EDUC_A's codes 10 (professional school degree) and 11 (doctoral degree) become EDUCP_A's
+      code 10, relabeled "Professional School or Doctoral degree"; codes 0-9 and 97-99 are the same.

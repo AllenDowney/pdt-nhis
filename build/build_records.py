@@ -286,7 +286,7 @@ def build_links(spec, records):
             lines.append(f"- publisher link {pl['from']['name']} -> {pl['to']['name']}: a record is missing")
             continue
         links.append({"from": ref(a), "to": ref(b), "relations": pl["relations"],
-                      "origin": {"origin": "publisher", "source": EVALUATION, "location": pl["location"],
+                      "origin": {"origin": "publisher", "source": pl.get("source", EVALUATION), "location": pl["location"],
                                  "note": f"Quote: {pl['quote']}"}, "note": " ".join(pl["note"].split())})
         lines.append(f"- `{a['name']}` {a['release']} -> `{b['name']}` {b['release']}: {', '.join(pl['relations'])} (NCHS)")
     for era in spec["eras"].values():

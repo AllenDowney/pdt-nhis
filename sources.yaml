@@ -1,17 +1,543 @@
-# Every file this repo depends on (STANDARD.md §2.2): data files, codebooks,
-# questionnaires, release notes, errata and terms pages, upstream packages.
-# Schema: PublicDataToolkit/schema/sources.schema.json. Edited by hand.
-#
-# Once a file is fetched, fill fetched_on, bytes and sha256 (pdt check C6).
-# An upstream package also needs `version` (a tag or commit), and documentation
-# says which releases it `documents`.
+# Every file this repo depends on (STANDARD.md §2.2). Schema:
+# PublicDataToolkit/schema/sources.schema.json. Edited by hand; written once from the
+# downloaded files (fetched_on, sha256, bytes). ftp.cdc.gov serves these to scripts.
+# redistribution stays unknown until a person decides the terms (dataset.yaml).
 sources:
-  - id: nhis-2024-adult-csv
-    title: "NHIS 2024 sample adult public-use file, data"
-    kind: data
-    format: csv
-    url: "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NHIS/2024/adult24csv.zip"
-    path: data/raw/CHANGE-ME
-    releases: ["2024"]
-    redistribution: unknown
-    acquisition: automated
+- id: nhis-2016-samadult-csv
+  title: NHIS 2016 sample adult file, CSV
+  kind: data
+  format: csv
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NHIS/2016/samadultcsv.zip
+  path: data/raw/2016/samadultcsv.zip
+  releases:
+  - '2016'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: 49c635bf5c3612e9ac255ac8203bc1019c2df49d06709beaf4ee783e9dc0fd23
+  bytes: 4508868
+- id: nhis-2016-samadult-doc
+  title: NHIS 2016 sample adult file, variable layout (codebook)
+  kind: codebook
+  format: pdf
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2016/samadult_layout.pdf
+  path: data/raw/2016/samadult_layout.pdf
+  releases:
+  - '2016'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: cde25b88e74636be62da97c006cfc768d9d45826e51b95b9fa2c014cffe836c2
+  bytes: 3708030
+  note: Read as text with pdftotext -layout into data/interim/<year>/ by build/build_records.py.
+- id: nhis-2016-person-csv
+  title: NHIS 2016 person file, CSV
+  kind: data
+  format: csv
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NHIS/2016/personsxcsv.zip
+  path: data/raw/2016/personsxcsv.zip
+  releases:
+  - '2016'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: 86d63ac54304bb6938ab8d5eed92bf58a785bc367a5239b1ad138b0453e7319b
+  bytes: 4894206
+- id: nhis-2016-person-doc
+  title: NHIS 2016 person file, variable layout (codebook)
+  kind: codebook
+  format: pdf
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2016/personsx_layout.pdf
+  path: data/raw/2016/personsx_layout.pdf
+  releases:
+  - '2016'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: 192bebacc0d166a26b7dba65a3398ddbef867b959c58cfb139373d0511fa6ce7
+  bytes: 1945235
+  note: Read as text with pdftotext -layout into data/interim/<year>/ by build/build_records.py.
+- id: nhis-2016-family-csv
+  title: NHIS 2016 family file, CSV
+  kind: data
+  format: csv
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NHIS/2016/familyxxcsv.zip
+  path: data/raw/2016/familyxxcsv.zip
+  releases:
+  - '2016'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: 4e2f904f5c3da2623f5b6ea83ae8db52612c6541a02e941656f4551a6137858e
+  bytes: 1163675
+- id: nhis-2016-family-doc
+  title: NHIS 2016 family file, variable layout (codebook)
+  kind: codebook
+  format: pdf
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2016/familyxx_layout.pdf
+  path: data/raw/2016/familyxx_layout.pdf
+  releases:
+  - '2016'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: 78f00823a80a0f4ee1a14e9c01ce0d9873026c7adf7b68aa9a1de4eaa01dd305
+  bytes: 470683
+  note: Read as text with pdftotext -layout into data/interim/<year>/ by build/build_records.py.
+- id: nhis-2016-survey-description
+  title: NHIS 2016 survey description (design and variance estimation)
+  kind: other
+  format: pdf
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2016/srvydesc.pdf
+  path: data/raw/2016/srvydesc.pdf
+  releases:
+  - '2016'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: 3b189c4d2c14253795c22abf945b7a31b9d695d6b0754fe4b1a7ace78d5f69ed
+  bytes: 1138260
+- id: nhis-2017-samadult-csv
+  title: NHIS 2017 sample adult file, CSV
+  kind: data
+  format: csv
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NHIS/2017/samadultcsv.zip
+  path: data/raw/2017/samadultcsv.zip
+  releases:
+  - '2017'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: 4475d0e828c12d24c0d98d550751d8eb26723fd40b1ab9321fc9c3ab0fbef057
+  bytes: 3575026
+- id: nhis-2017-samadult-doc
+  title: NHIS 2017 sample adult file, variable layout (codebook)
+  kind: codebook
+  format: pdf
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2017/samadult_layout.pdf
+  path: data/raw/2017/samadult_layout.pdf
+  releases:
+  - '2017'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: 528d4454a4175152e97ed36f5069b81f7221310a52b7c613b9b603d5db920846
+  bytes: 2480493
+  note: Read as text with pdftotext -layout into data/interim/<year>/ by build/build_records.py.
+- id: nhis-2017-person-csv
+  title: NHIS 2017 person file, CSV
+  kind: data
+  format: csv
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NHIS/2017/personsxcsv.zip
+  path: data/raw/2017/personsxcsv.zip
+  releases:
+  - '2017'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: c89b9144a31aa437475bc737f5eefea5fa41e1022ee55e0880d304de998eef01
+  bytes: 3790352
+- id: nhis-2017-person-doc
+  title: NHIS 2017 person file, variable layout (codebook)
+  kind: codebook
+  format: pdf
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2017/personsx_layout.pdf
+  path: data/raw/2017/personsx_layout.pdf
+  releases:
+  - '2017'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: 9944b6e836a3a5eea54732bccc8dc882b3f080cf3323887ae32952129ae3a419
+  bytes: 1921673
+  note: Read as text with pdftotext -layout into data/interim/<year>/ by build/build_records.py.
+- id: nhis-2017-family-csv
+  title: NHIS 2017 family file, CSV
+  kind: data
+  format: csv
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NHIS/2017/familyxxcsv.zip
+  path: data/raw/2017/familyxxcsv.zip
+  releases:
+  - '2017'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: c44639586d62e195604bec1f68d2f15027e7098550feab94a267758f6f2289d5
+  bytes: 939221
+- id: nhis-2017-family-doc
+  title: NHIS 2017 family file, variable layout (codebook)
+  kind: codebook
+  format: pdf
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2017/familyxx_layout.pdf
+  path: data/raw/2017/familyxx_layout.pdf
+  releases:
+  - '2017'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: 61401b6b04e66a8b7f3f6816e5658996e622d5de8f28215886fa71cf53e86545
+  bytes: 328782
+  note: Read as text with pdftotext -layout into data/interim/<year>/ by build/build_records.py.
+- id: nhis-2017-survey-description
+  title: NHIS 2017 survey description (design and variance estimation)
+  kind: other
+  format: pdf
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2017/srvydesc.pdf
+  path: data/raw/2017/srvydesc.pdf
+  releases:
+  - '2017'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: 2bf602ca65816155175179ad2be44f1fcc730d5cab35552f0df305f80ae8dc34
+  bytes: 1230893
+- id: nhis-2018-samadult-csv
+  title: NHIS 2018 sample adult file, CSV
+  kind: data
+  format: csv
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NHIS/2018/samadultcsv.zip
+  path: data/raw/2018/samadultcsv.zip
+  releases:
+  - '2018'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: e654fda5bb891315bd9fb4ac21bdcff86f3c9b78bd55738608f8567822e5a9a0
+  bytes: 3505402
+- id: nhis-2018-samadult-doc
+  title: NHIS 2018 sample adult file, variable layout (codebook)
+  kind: codebook
+  format: pdf
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2018/samadult_layout.pdf
+  path: data/raw/2018/samadult_layout.pdf
+  releases:
+  - '2018'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: 9ab1b5345df69c11cff74ee1921abb2d02d3b7e698061c0d08589d00012da9a0
+  bytes: 1697924
+  note: Read as text with pdftotext -layout into data/interim/<year>/ by build/build_records.py.
+- id: nhis-2018-person-csv
+  title: NHIS 2018 person file, CSV
+  kind: data
+  format: csv
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NHIS/2018/personsxcsv.zip
+  path: data/raw/2018/personsxcsv.zip
+  releases:
+  - '2018'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: 4a53b4e21526c21bdb46288872d8cb56f5ad5ed2486452b9bbfcff2ba3379945
+  bytes: 3540335
+- id: nhis-2018-person-doc
+  title: NHIS 2018 person file, variable layout (codebook)
+  kind: codebook
+  format: pdf
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2018/personsx_layout.pdf
+  path: data/raw/2018/personsx_layout.pdf
+  releases:
+  - '2018'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: 186bb42ff139503b2a2263f227ca558dd82fab99a77c25395af66ae0fc366322
+  bytes: 1924650
+  note: Read as text with pdftotext -layout into data/interim/<year>/ by build/build_records.py.
+- id: nhis-2018-family-csv
+  title: NHIS 2018 family file, CSV
+  kind: data
+  format: csv
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NHIS/2018/familyxxcsv.zip
+  path: data/raw/2018/familyxxcsv.zip
+  releases:
+  - '2018'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: 5c89b71f5218bc12afb433a9f761793706f86f962cd7ca2b60443c3f7fa267ea
+  bytes: 862052
+- id: nhis-2018-family-doc
+  title: NHIS 2018 family file, variable layout (codebook)
+  kind: codebook
+  format: pdf
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2018/familyxx_layout.pdf
+  path: data/raw/2018/familyxx_layout.pdf
+  releases:
+  - '2018'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: c60f152d4801d720379b9badff4493359e1530b419998168202c31a103a9e61d
+  bytes: 335349
+  note: Read as text with pdftotext -layout into data/interim/<year>/ by build/build_records.py.
+- id: nhis-2018-survey-description
+  title: NHIS 2018 survey description (design and variance estimation)
+  kind: other
+  format: pdf
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2018/srvydesc.pdf
+  path: data/raw/2018/srvydesc.pdf
+  releases:
+  - '2018'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: 62662706d190edd80f7225a4f228169566defe5bf6f3a2a6ae29d3f17c4c1246
+  bytes: 1091702
+- id: nhis-2019-adult-csv
+  title: NHIS 2019 sample adult file, CSV
+  kind: data
+  format: csv
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NHIS/2019/adult19csv.zip
+  path: data/raw/2019/adult19csv.zip
+  releases:
+  - '2019'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: fc105b045c46d871b029c5e6cefa797450fff9e4610fdc9a29e2af3137f16917
+  bytes: 4372417
+- id: nhis-2019-adult-doc
+  title: NHIS 2019 sample adult codebook, with frequencies
+  kind: codebook
+  format: pdf
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2019/adult-codebook.pdf
+  path: data/raw/2019/adult-codebook.pdf
+  releases:
+  - '2019'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: b110ac796cd223a6ebf8de5f70ab4138eed0069164253105f1b6579351e2d710
+  bytes: 3214744
+  note: Read as text with pdftotext -layout into data/interim/<year>/ by build/build_records.py.
+- id: nhis-2019-survey-description
+  title: NHIS 2019 survey description (design and variance estimation)
+  kind: other
+  format: pdf
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2019/srvydesc-508.pdf
+  path: data/raw/2019/srvydesc-508.pdf
+  releases:
+  - '2019'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: be035f7320c88625969fca486f4fa8df978d9f9b7a151937b7cba26d5311afa7
+  bytes: 1492982
+- id: nhis-2020-adult-csv
+  title: NHIS 2020 sample adult file, CSV
+  kind: data
+  format: csv
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NHIS/2020/adult20csv.zip
+  path: data/raw/2020/adult20csv.zip
+  releases:
+  - '2020'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: a517a49fa93285bef61ff4e849a0d4b5aa6fa99a1998c6caa716bfc9b5d984fe
+  bytes: 5154926
+- id: nhis-2020-adult-doc
+  title: NHIS 2020 sample adult codebook, with frequencies
+  kind: codebook
+  format: pdf
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2020/adult-codebook.pdf
+  path: data/raw/2020/adult-codebook.pdf
+  releases:
+  - '2020'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: 2fa74451239e279d1c69ebed590b42719255f16790072fc448e99e1f68efd324
+  bytes: 2118199
+  note: Read as text with pdftotext -layout into data/interim/<year>/ by build/build_records.py.
+- id: nhis-2020-survey-description
+  title: NHIS 2020 survey description (design and variance estimation)
+  kind: other
+  format: pdf
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2020/srvydesc-508.pdf
+  path: data/raw/2020/srvydesc-508.pdf
+  releases:
+  - '2020'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: 9d707334254ed422103bd1513df88d28fb67a61a1f271e7c6f38e61c341e28f7
+  bytes: 2764536
+- id: nhis-2021-adult-csv
+  title: NHIS 2021 sample adult file, CSV
+  kind: data
+  format: csv
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NHIS/2021/adult21csv.zip
+  path: data/raw/2021/adult21csv.zip
+  releases:
+  - '2021'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: 6e71f5a34115f9aef51304957c08b6db7a91f8a0a6eb3d9d21cd4f254cbdbf78
+  bytes: 4395751
+- id: nhis-2021-adult-doc
+  title: NHIS 2021 sample adult codebook, with frequencies
+  kind: codebook
+  format: pdf
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2021/adult-codebook.pdf
+  path: data/raw/2021/adult-codebook.pdf
+  releases:
+  - '2021'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: 97f0af9fb8093731aec0bca6c148467a04fbb2a5e8b896428a8292e89e16541a
+  bytes: 2513945
+  note: Read as text with pdftotext -layout into data/interim/<year>/ by build/build_records.py.
+- id: nhis-2021-survey-description
+  title: NHIS 2021 survey description (design and variance estimation)
+  kind: other
+  format: pdf
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2021/srvydesc-508.pdf
+  path: data/raw/2021/srvydesc-508.pdf
+  releases:
+  - '2021'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: 5c46bbde75a06bc81014e1fee5a18cf71dbdaaf19477abc12d9b852a028af9a3
+  bytes: 1839456
+- id: nhis-2022-adult-csv
+  title: NHIS 2022 sample adult file, CSV
+  kind: data
+  format: csv
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NHIS/2022/adult22csv.zip
+  path: data/raw/2022/adult22csv.zip
+  releases:
+  - '2022'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: 25083298173acfff35c6635be0fbcaa3ff26b985e0a48fc5e7d9788761864dba
+  bytes: 3654579
+- id: nhis-2022-adult-doc
+  title: NHIS 2022 sample adult codebook, with frequencies
+  kind: codebook
+  format: pdf
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2022/adult-codebook.pdf
+  path: data/raw/2022/adult-codebook.pdf
+  releases:
+  - '2022'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: e8dca19a0df8bf9fe30c7c0d44d7570c385f49b088921a2a5676e50037aaef0e
+  bytes: 20953050
+  note: Read as text with pdftotext -layout into data/interim/<year>/ by build/build_records.py.
+- id: nhis-2022-survey-description
+  title: NHIS 2022 survey description (design and variance estimation)
+  kind: other
+  format: pdf
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2022/srvydesc-508.pdf
+  path: data/raw/2022/srvydesc-508.pdf
+  releases:
+  - '2022'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: d97a00b69c974fcccd446f309d1968b0c5bcba1706497d3a3f56882b69bb8e03
+  bytes: 1979636
+- id: nhis-2023-adult-csv
+  title: NHIS 2023 sample adult file, CSV
+  kind: data
+  format: csv
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NHIS/2023/adult23csv.zip
+  path: data/raw/2023/adult23csv.zip
+  releases:
+  - '2023'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: e6f0918e683e1d756e4298470737b4c99777e8a90ea9ee7488544b917f058585
+  bytes: 4780657
+- id: nhis-2023-adult-doc
+  title: NHIS 2023 sample adult codebook, with frequencies
+  kind: codebook
+  format: pdf
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2023/adult-codebook.pdf
+  path: data/raw/2023/adult-codebook.pdf
+  releases:
+  - '2023'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: 0afacb59330f1714363db9cee6ee24dbd2a4e9a1edffbb66f8ee9c10b8ba969d
+  bytes: 2218147
+  note: Read as text with pdftotext -layout into data/interim/<year>/ by build/build_records.py.
+- id: nhis-2023-survey-description
+  title: NHIS 2023 survey description (design and variance estimation)
+  kind: other
+  format: pdf
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2023/srvydesc-508.pdf
+  path: data/raw/2023/srvydesc-508.pdf
+  releases:
+  - '2023'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: def9a6b8de30fa3af457deb7e2225a34b29d4b4d56e4725ea840cbe2c5696b9f
+  bytes: 4167884
+- id: nhis-2024-adult-csv
+  title: NHIS 2024 sample adult file, CSV
+  kind: data
+  format: csv
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NHIS/2024/adult24csv.zip
+  path: data/raw/2024/adult24csv.zip
+  releases:
+  - '2024'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: 5f926b2ec0af508fa84ebc791c83bfefa6f020724754aab599004706981abdaf
+  bytes: 5543360
+- id: nhis-2024-adult-doc
+  title: NHIS 2024 sample adult codebook, with frequencies
+  kind: codebook
+  format: pdf
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2024/adult-codebook.pdf
+  path: data/raw/2024/adult-codebook.pdf
+  releases:
+  - '2024'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: e8d3915d9a0f3fbc15e6af3d381d502005cf8368c62adbc33b514366eee904df
+  bytes: 18604401
+  note: Read as text with pdftotext -layout into data/interim/<year>/ by build/build_records.py.
+- id: nhis-2024-survey-description
+  title: NHIS 2024 survey description (design and variance estimation)
+  kind: other
+  format: pdf
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2024/srvydesc-508.pdf
+  path: data/raw/2024/srvydesc-508.pdf
+  releases:
+  - '2024'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: d8460727fadc112385e974bacd429930c3558b10f568e5251d150ce9b7b827d9
+  bytes: 1980907
+- id: nhis-2019-redesign-evaluation
+  title: Preliminary Evaluation of the Impact of the 2019 NHIS Questionnaire Redesign and Weighting Adjustments
+    on Early Release Program Estimates (NCHS, September 2020)
+  kind: other
+  format: pdf
+  url: https://www.cdc.gov/nchs/data/nhis/earlyrelease/EReval202009-508.pdf
+  path: data/raw/docs/EReval202009-508.pdf
+  releases:
+  - '2018'
+  - '2019'
+  redistribution: unknown
+  acquisition: automated
+  fetched_on: '2026-11-19'
+  sha256: 071654920c953b405ec77657073112bc75daa093ed98a9aad2850e4c5ad3b959
+  bytes: 600548
+  note: The source for the three links across the 2019 redesign (build/slice.yaml, publisher_links).

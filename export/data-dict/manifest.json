@@ -1,0 +1,119 @@
+{
+ "pdt_version": "0.1.0",
+ "inputs_sha256": "b574edc64b25ef32e77ef7b12ca871965c19f048ef8309bc07bdd8faaf8a0a7f",
+ "dataset": "nhis",
+ "spec": "0.1.0",
+ "files": [
+  "2016.yaml",
+  "2017.yaml",
+  "2018.yaml",
+  "2019.yaml",
+  "2020.yaml",
+  "2021.yaml",
+  "2022.yaml",
+  "2023.yaml",
+  "2024.yaml",
+  "LOSSES.md"
+ ],
+ "losses": {
+  "2016": {
+   "release_version": 1,
+   "variables": 31,
+   "untyped": 4,
+   "availability": 31,
+   "provenance_fields": 185,
+   "open_ranges": 1,
+   "numeric_code_labels": 18,
+   "missing_codes": 32,
+   "links": 170
+  },
+  "2017": {
+   "release_version": 1,
+   "variables": 31,
+   "untyped": 4,
+   "availability": 31,
+   "provenance_fields": 185,
+   "open_ranges": 1,
+   "numeric_code_labels": 18,
+   "missing_codes": 32,
+   "links": 170
+  },
+  "2018": {
+   "release_version": 1,
+   "variables": 33,
+   "untyped": 4,
+   "availability": 33,
+   "provenance_fields": 197,
+   "open_ranges": 1,
+   "numeric_code_labels": 20,
+   "missing_codes": 38,
+   "links": 170
+  },
+  "2019": {
+   "release_version": 1,
+   "variables": 20,
+   "untyped": 4,
+   "availability": 20,
+   "provenance_fields": 114,
+   "open_ranges": 1,
+   "numeric_code_labels": 15,
+   "missing_codes": 29,
+   "links": 170
+  },
+  "2020": {
+   "release_version": 1,
+   "variables": 21,
+   "untyped": 4,
+   "availability": 21,
+   "provenance_fields": 121,
+   "open_ranges": 1,
+   "numeric_code_labels": 15,
+   "missing_codes": 33,
+   "links": 170
+  },
+  "2021": {
+   "release_version": 1,
+   "variables": 26,
+   "untyped": 4,
+   "availability": 26,
+   "provenance_fields": 150,
+   "open_ranges": 1,
+   "numeric_code_labels": 21,
+   "missing_codes": 49,
+   "links": 170
+  },
+  "2022": {
+   "release_version": 1,
+   "variables": 22,
+   "untyped": 4,
+   "availability": 22,
+   "provenance_fields": 127,
+   "open_ranges": 1,
+   "numeric_code_labels": 16,
+   "missing_codes": 32,
+   "links": 170
+  },
+  "2023": {
+   "release_version": 1,
+   "variables": 18,
+   "untyped": 4,
+   "availability": 18,
+   "provenance_fields": 104,
+   "open_ranges": 1,
+   "numeric_code_labels": 13,
+   "missing_codes": 27,
+   "links": 170
+  },
+  "2024": {
+   "release_version": 1,
+   "variables": 29,
+   "untyped": 4,
+   "availability": 29,
+   "provenance_fields": 171,
+   "open_ranges": 1,
+   "numeric_code_labels": 23,
+   "missing_codes": 55,
+   "links": 170
+  }
+ }
+}

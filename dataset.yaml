@@ -2,6 +2,7 @@
 # Schema: PublicDataToolkit/schema/dataset.schema.json. Edited by hand.
 standard_version: "0.1"
 id: nhis
+kind: survey   # STANDARD.md §2.1: survey, administrative or portal
 title: "National Health Interview Survey (NHIS)"
 publisher:
   name: "National Center for Health Statistics (NCHS), CDC"
@@ -14,19 +15,384 @@ citation: "National Center for Health Statistics. National Health Interview Surv
 # to ship or build-only and fill reviewed_by and reviewed_on. `unknown` blocks
 # shipping anything that depends on it.
 terms:
-  url: "https://www.cdc.gov/nchs/policy/data-user-agreement.html"
-  summary: Not yet reviewed.
+  url: https://www.cdc.gov/nchs/policy/data-user-agreement.html
+  summary: 'PENDING: a person has not decided these terms. What NCHS says (Data User Agreement, https://www.cdc.gov/nchs/policy/data-user-agreement.html,
+    dated September 17, 2024): "National Center for Health Statistics (NCHS) offers survey data files for public-use,
+    with some restrictions." "These confidentiality laws state the data collected by NCHS may be used only for statistical
+    reporting and analysis." Users will "Use the data in this dataset for statistical reporting and analysis only",
+    "Make no attempt to learn the identity of any person or establishment included in these data", "Not link this
+    dataset with individually identifiable data from other NCHS or non-NCHS datasets", and "Not engage in any efforts
+    to assess disclosure methodologies ... or any research on methods of re-identification". "By using these data
+    you signify your agreement to comply with the above-stated statutorily based requirements." The agreement says
+    nothing about redistributing the files, and NCHS posts them on ftp.cdc.gov without registration. The documentation
+    PDFs are federal works.'
   data: unknown
   documentation: unknown
   metadata: unknown
   llm_processing: unknown
 dimensions:
   wave:
-    label: "survey year"
+    label: survey year
+    note: 'Each release is one survey year, interviewed continuously through the year. In 2019 NCHS redesigned the
+      questionnaire and the files: 2016-2018 have separate sample adult, person and family files; 2019-2024 have
+      one sample adult file. After 2019 much content rotates, so some variables appear only in some years.'
 releases:
-  - id: "2024"
-    label: "NHIS 2024 sample adult public-use file"
-    status: current
-    sources: [nhis-2024-adult-csv]
-    # A release with several data files lists `tables`, each with an id, label,
-    # sources, key and references (STANDARD.md §2.1). Examples: pdt-nsfg, pdt-fars.
+- id: '2016'
+  label: NHIS 2016 public-use files (before the 2019 redesign)
+  status: current
+  sources:
+  - nhis-2016-samadult-csv
+  - nhis-2016-samadult-doc
+  - nhis-2016-person-csv
+  - nhis-2016-person-doc
+  - nhis-2016-family-csv
+  - nhis-2016-family-doc
+  - nhis-2016-survey-description
+  tables:
+  - id: samadult
+    label: 'Sample adult file: one adult per family'
+    sources:
+    - nhis-2016-samadult-csv
+    - nhis-2016-samadult-doc
+    key:
+    - HHX
+    - FMX
+    - FPX
+    references:
+    - columns:
+      - HHX
+      - FMX
+      - FPX
+      table: person
+    - columns:
+      - HHX
+      - FMX
+      table: family
+    design:
+      weights:
+      - WTFA_SA
+      strata: PSTRAT
+      psu: PPSU
+      note: PSTRAT and PPSU are masked, public-use versions of the design variables (Survey Description, "Variance
+        Estimation"); NCHS uses Taylor series linearization, e.g. Stata svyset [pweight=wtfa_sa], strata(pstrat)
+        psu(ppsu). The 2016 sample design began a new set of PSTRAT and PPSU values, unrelated to 2006-2015's STRAT_P
+        and PSU_P; Appendix IV covers pooling years.
+  - id: person
+    label: 'Person file: everyone in the family'
+    sources:
+    - nhis-2016-person-csv
+    - nhis-2016-person-doc
+    key:
+    - HHX
+    - FMX
+    - FPX
+    references:
+    - columns:
+      - HHX
+      - FMX
+      table: family
+    design:
+      note: The person file has its own weight (WTFA), strata and PSU, not in this slice. For sample adults, join
+        to samadult and use WTFA_SA. PSTRAT and PPSU are masked, public-use versions of the design variables (Survey
+        Description, "Variance Estimation"); NCHS uses Taylor series linearization, e.g. Stata svyset [pweight=wtfa_sa],
+        strata(pstrat) psu(ppsu). The 2016 sample design began a new set of PSTRAT and PPSU values, unrelated to
+        2006-2015's STRAT_P and PSU_P; Appendix IV covers pooling years.
+  - id: family
+    label: Family file
+    sources:
+    - nhis-2016-family-csv
+    - nhis-2016-family-doc
+    key:
+    - HHX
+    - FMX
+    design:
+      note: The family file has its own weight (WTFAM), not in this slice. For sample adults, join to samadult and
+        use WTFA_SA.
+- id: '2017'
+  label: NHIS 2017 public-use files (before the 2019 redesign)
+  status: current
+  sources:
+  - nhis-2017-samadult-csv
+  - nhis-2017-samadult-doc
+  - nhis-2017-person-csv
+  - nhis-2017-person-doc
+  - nhis-2017-family-csv
+  - nhis-2017-family-doc
+  - nhis-2017-survey-description
+  tables:
+  - id: samadult
+    label: 'Sample adult file: one adult per family'
+    sources:
+    - nhis-2017-samadult-csv
+    - nhis-2017-samadult-doc
+    key:
+    - HHX
+    - FMX
+    - FPX
+    references:
+    - columns:
+      - HHX
+      - FMX
+      - FPX
+      table: person
+    - columns:
+      - HHX
+      - FMX
+      table: family
+    design:
+      weights:
+      - WTFA_SA
+      strata: PSTRAT
+      psu: PPSU
+      note: PSTRAT and PPSU are masked, public-use versions of the design variables (Survey Description, "Variance
+        Estimation"); NCHS uses Taylor series linearization, e.g. Stata svyset [pweight=wtfa_sa], strata(pstrat)
+        psu(ppsu). The 2016 sample design began a new set of PSTRAT and PPSU values, unrelated to 2006-2015's STRAT_P
+        and PSU_P; Appendix IV covers pooling years.
+  - id: person
+    label: 'Person file: everyone in the family'
+    sources:
+    - nhis-2017-person-csv
+    - nhis-2017-person-doc
+    key:
+    - HHX
+    - FMX
+    - FPX
+    references:
+    - columns:
+      - HHX
+      - FMX
+      table: family
+    design:
+      note: The person file has its own weight (WTFA), strata and PSU, not in this slice. For sample adults, join
+        to samadult and use WTFA_SA. PSTRAT and PPSU are masked, public-use versions of the design variables (Survey
+        Description, "Variance Estimation"); NCHS uses Taylor series linearization, e.g. Stata svyset [pweight=wtfa_sa],
+        strata(pstrat) psu(ppsu). The 2016 sample design began a new set of PSTRAT and PPSU values, unrelated to
+        2006-2015's STRAT_P and PSU_P; Appendix IV covers pooling years.
+  - id: family
+    label: Family file
+    sources:
+    - nhis-2017-family-csv
+    - nhis-2017-family-doc
+    key:
+    - HHX
+    - FMX
+    design:
+      note: The family file has its own weight (WTFAM), not in this slice. For sample adults, join to samadult and
+        use WTFA_SA.
+- id: '2018'
+  label: NHIS 2018 public-use files (before the 2019 redesign)
+  status: current
+  sources:
+  - nhis-2018-samadult-csv
+  - nhis-2018-samadult-doc
+  - nhis-2018-person-csv
+  - nhis-2018-person-doc
+  - nhis-2018-family-csv
+  - nhis-2018-family-doc
+  - nhis-2018-survey-description
+  - nhis-2019-redesign-evaluation
+  tables:
+  - id: samadult
+    label: 'Sample adult file: one adult per family'
+    sources:
+    - nhis-2018-samadult-csv
+    - nhis-2018-samadult-doc
+    key:
+    - HHX
+    - FMX
+    - FPX
+    references:
+    - columns:
+      - HHX
+      - FMX
+      - FPX
+      table: person
+    - columns:
+      - HHX
+      - FMX
+      table: family
+    design:
+      weights:
+      - WTFA_SA
+      strata: PSTRAT
+      psu: PPSU
+      note: PSTRAT and PPSU are masked, public-use versions of the design variables (Survey Description, "Variance
+        Estimation"); NCHS uses Taylor series linearization, e.g. Stata svyset [pweight=wtfa_sa], strata(pstrat)
+        psu(ppsu). The 2016 sample design began a new set of PSTRAT and PPSU values, unrelated to 2006-2015's STRAT_P
+        and PSU_P; Appendix IV covers pooling years.
+  - id: person
+    label: 'Person file: everyone in the family'
+    sources:
+    - nhis-2018-person-csv
+    - nhis-2018-person-doc
+    key:
+    - HHX
+    - FMX
+    - FPX
+    references:
+    - columns:
+      - HHX
+      - FMX
+      table: family
+    design:
+      note: The person file has its own weight (WTFA), strata and PSU, not in this slice. For sample adults, join
+        to samadult and use WTFA_SA. PSTRAT and PPSU are masked, public-use versions of the design variables (Survey
+        Description, "Variance Estimation"); NCHS uses Taylor series linearization, e.g. Stata svyset [pweight=wtfa_sa],
+        strata(pstrat) psu(ppsu). The 2016 sample design began a new set of PSTRAT and PPSU values, unrelated to
+        2006-2015's STRAT_P and PSU_P; Appendix IV covers pooling years.
+  - id: family
+    label: Family file
+    sources:
+    - nhis-2018-family-csv
+    - nhis-2018-family-doc
+    key:
+    - HHX
+    - FMX
+    design:
+      note: The family file has its own weight (WTFAM), not in this slice. For sample adults, join to samadult and
+        use WTFA_SA.
+- id: '2019'
+  label: NHIS 2019 sample adult public-use file (after the 2019 redesign)
+  status: current
+  sources:
+  - nhis-2019-adult-csv
+  - nhis-2019-adult-doc
+  - nhis-2019-survey-description
+  - nhis-2019-redesign-evaluation
+  tables:
+  - id: adult
+    label: 'Sample adult file: one adult per household'
+    sources:
+    - nhis-2019-adult-csv
+    - nhis-2019-adult-doc
+    key:
+    - HHX
+    design:
+      weights:
+      - WTFA_A
+      strata: PSTRAT
+      psu: PPSU
+      note: 'PSTRAT and PPSU are simplified versions of the design variables, "required to properly estimate variances"
+        (Survey Description, "Variance Estimation"); NCHS''s example: svyset [pweight=wtfa_a], strata(pstrat) psu(ppsu).
+        The 2019 redesign also changed the weighting (raking to more characteristics), so estimates across 2019
+        can shift for reasons other than the questionnaire.'
+- id: '2020'
+  label: NHIS 2020 sample adult public-use file (after the 2019 redesign)
+  status: current
+  sources:
+  - nhis-2020-adult-csv
+  - nhis-2020-adult-doc
+  - nhis-2020-survey-description
+  tables:
+  - id: adult
+    label: 'Sample adult file: one adult per household'
+    sources:
+    - nhis-2020-adult-csv
+    - nhis-2020-adult-doc
+    key:
+    - HHX
+    design:
+      weights:
+      - WTFA_A
+      strata: PSTRAT
+      psu: PPSU
+      note: 'PSTRAT and PPSU are simplified versions of the design variables, "required to properly estimate variances"
+        (Survey Description, "Variance Estimation"); NCHS''s example: svyset [pweight=wtfa_a], strata(pstrat) psu(ppsu).
+        The 2019 redesign also changed the weighting (raking to more characteristics), so estimates across 2019
+        can shift for reasons other than the questionnaire.'
+- id: '2021'
+  label: NHIS 2021 sample adult public-use file (after the 2019 redesign)
+  status: current
+  sources:
+  - nhis-2021-adult-csv
+  - nhis-2021-adult-doc
+  - nhis-2021-survey-description
+  tables:
+  - id: adult
+    label: 'Sample adult file: one adult per household'
+    sources:
+    - nhis-2021-adult-csv
+    - nhis-2021-adult-doc
+    key:
+    - HHX
+    design:
+      weights:
+      - WTFA_A
+      strata: PSTRAT
+      psu: PPSU
+      note: 'PSTRAT and PPSU are simplified versions of the design variables, "required to properly estimate variances"
+        (Survey Description, "Variance Estimation"); NCHS''s example: svyset [pweight=wtfa_a], strata(pstrat) psu(ppsu).
+        The 2019 redesign also changed the weighting (raking to more characteristics), so estimates across 2019
+        can shift for reasons other than the questionnaire.'
+- id: '2022'
+  label: NHIS 2022 sample adult public-use file (after the 2019 redesign)
+  status: current
+  sources:
+  - nhis-2022-adult-csv
+  - nhis-2022-adult-doc
+  - nhis-2022-survey-description
+  tables:
+  - id: adult
+    label: 'Sample adult file: one adult per household'
+    sources:
+    - nhis-2022-adult-csv
+    - nhis-2022-adult-doc
+    key:
+    - HHX
+    design:
+      weights:
+      - WTFA_A
+      strata: PSTRAT
+      psu: PPSU
+      note: 'PSTRAT and PPSU are simplified versions of the design variables, "required to properly estimate variances"
+        (Survey Description, "Variance Estimation"); NCHS''s example: svyset [pweight=wtfa_a], strata(pstrat) psu(ppsu).
+        The 2019 redesign also changed the weighting (raking to more characteristics), so estimates across 2019
+        can shift for reasons other than the questionnaire.'
+- id: '2023'
+  label: NHIS 2023 sample adult public-use file (after the 2019 redesign)
+  status: current
+  sources:
+  - nhis-2023-adult-csv
+  - nhis-2023-adult-doc
+  - nhis-2023-survey-description
+  tables:
+  - id: adult
+    label: 'Sample adult file: one adult per household'
+    sources:
+    - nhis-2023-adult-csv
+    - nhis-2023-adult-doc
+    key:
+    - HHX
+    design:
+      weights:
+      - WTFA_A
+      strata: PSTRAT
+      psu: PPSU
+      note: 'PSTRAT and PPSU are simplified versions of the design variables, "required to properly estimate variances"
+        (Survey Description, "Variance Estimation"); NCHS''s example: svyset [pweight=wtfa_a], strata(pstrat) psu(ppsu).
+        The 2019 redesign also changed the weighting (raking to more characteristics), so estimates across 2019
+        can shift for reasons other than the questionnaire.'
+- id: '2024'
+  label: NHIS 2024 sample adult public-use file (after the 2019 redesign)
+  status: current
+  sources:
+  - nhis-2024-adult-csv
+  - nhis-2024-adult-doc
+  - nhis-2024-survey-description
+  tables:
+  - id: adult
+    label: 'Sample adult file: one adult per household'
+    sources:
+    - nhis-2024-adult-csv
+    - nhis-2024-adult-doc
+    key:
+    - HHX
+    design:
+      weights:
+      - WTFA_A
+      strata: PSTRAT
+      psu: PPSU
+      note: 'PSTRAT and PPSU are simplified versions of the design variables, "required to properly estimate variances"
+        (Survey Description, "Variance Estimation"); NCHS''s example: svyset [pweight=wtfa_a], strata(pstrat) psu(ppsu).
+        The 2019 redesign also changed the weighting (raking to more characteristics), so estimates across 2019
+        can shift for reasons other than the questionnaire.'
