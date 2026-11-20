@@ -1,9 +1,142 @@
-# The variables to build, and facts the sources don't give (origin: hand).
-# Edited by hand; read by build/build_records.py.
-release: "2024"
-# Start with 30-50 variables that include the hard cases: a battery, an item
-# asked on only some forms, several wordings, several kinds of missing codes,
-# and anything the publisher has corrected (instructions/03-parse-documentation.md).
-variables: {}
-#  name:
-#    measure: categorical   # categorical, ordinal, continuous, count, identifier, weight, text, date
+# The NHIS slice (PublicDataToolkit Task 50): the variables to build, and facts the
+# sources don't give (origin: hand). Edited by hand; read by build/build_records.py.
+#
+# Releases are survey years, on both sides of the 2019 questionnaire redesign:
+# - 2016-2018: the sample adult file, plus the person and family files for
+#   self-rated health, education and family income; documented by each file's
+#   "Variable layout" PDF.
+# - 2019-2024: one sample adult file; documented by its codebook PDF.
+# After 2019 much content rotates: a variable is built only in the years its
+# file has it.
+
+author: Claude (PublicDataToolkit Task 50)
+date: "2026-11-19"
+
+eras:
+  pre:
+    releases: ["2016", "2017", "2018"]
+    format: layout
+    tables:
+      samadult:
+        zip: samadultcsv.zip
+        doc: samadult_layout.pdf
+        variables:
+          SRVY_YR: categorical
+          HHX: identifier
+          FMX: identifier
+          FPX: identifier
+          WTFA_SA: weight
+          PSTRAT: categorical
+          PPSU: categorical
+          SEX: categorical
+          AGE_P: continuous
+          HISPAN_I: categorical
+          RACERPI2: categorical
+          R_MARITL: categorical
+          ASISAD: ordinal
+          ASINERV: ordinal
+          ASIRSTLS: ordinal
+          ASIHOPLS: ordinal
+          ASIEFFRT: ordinal
+          ASIWTHLS: ordinal
+          ASISLEEP: continuous
+          ANX_1: ordinal
+          DEP_1: ordinal
+          SMKSTAT2: categorical
+          ALCSTAT: categorical
+          BMI: continuous
+      person:
+        zip: personsxcsv.zip
+        doc: personsx_layout.pdf
+        variables:
+          HHX: identifier
+          FMX: identifier
+          FPX: identifier
+          PHSTAT: ordinal
+          EDUC1: ordinal
+      family:
+        zip: familyxxcsv.zip
+        doc: familyxx_layout.pdf
+        variables:
+          HHX: identifier
+          FMX: identifier
+          INCGRP5: ordinal
+          RAT_CAT5: ordinal
+  post:
+    releases: ["2019", "2020", "2021", "2022", "2023", "2024"]
+    format: codebook
+    tables:
+      adult:
+        zip: "adult{yy}csv.zip"
+        doc: adult-codebook.pdf
+        variables:
+          SRVY_YR: categorical
+          HHX: identifier
+          WTFA_A: weight
+          PSTRAT: categorical
+          PPSU: categorical
+          SEX_A: categorical
+          AGEP_A: continuous
+          HISPALLP_A: categorical
+          EDUC_A: ordinal
+          EDUCP_A: ordinal
+          MARITAL_A: categorical
+          POVRATTC_A: continuous
+          RATCAT_A: ordinal
+          IMPINCFLG_A: categorical
+          PHSTAT_A: ordinal
+          BMICAT_A: ordinal
+          DEPFREQ_A: ordinal
+          ANXFREQ_A: ordinal
+          PHQCAT_A: ordinal
+          GADCAT_A: ordinal
+          SAD_A: ordinal
+          NERVOUS_A: ordinal
+          RESTLESS_A: ordinal
+          HOPELESS_A: ordinal
+          EFFORT_A: ordinal
+          WORTHLESS_A: ordinal
+          K6SPD_A: categorical
+          SLPHOURS_A: continuous
+          SMKCIGST_A: categorical
+          DRKSTAT_A: categorical
+          SUPPORT_A: ordinal
+          LONELY_A: ordinal
+
+# What an imputation flag flags, when its own entry doesn't say (rule nhis_flag_from_sources):
+# IMPINCFLG_A, "Imputed SA family income imputation flag", flags the slice's variables whose
+# codebook Sources include INCTOTAL_A, the family income it imputes.
+flags:
+  IMPINCFLG_A: {imputes: INCTOTAL_A}
+
+# Links across the 2019 redesign that NCHS's evaluation of it states item by item
+# (source nhis-2019-redesign-evaluation, "Questionnaire changes between 2018 and 2019").
+# Every other variable stays unlinked across 2019.
+publisher_links:
+  - from: {release: "2018", table: samadult, name: SMKSTAT2}
+    to: {release: "2019", table: adult, name: SMKCIGST_A}
+    relations: [renamed]
+    location: "Current Cigarette Smoking, p. 24"
+    quote: "The two questions used for this indicator were unchanged from 2018 to 2019."
+    note: >
+      Both recodes are built from the same two questions (ever smoked 100 cigarettes; now
+      smoke every day, some days or not at all). NCHS attributes the 2018-2019 difference in
+      current smoking to the new weighting, not the questionnaire.
+  - from: {release: "2018", table: samadult, name: DEP_1}
+    to: {release: "2019", table: adult, name: DEPFREQ_A}
+    relations: [renamed]
+    location: "Regularly Had Feelings of Depression, p. 20"
+    quote: "While the text of the questions for this indicator was unchanged from 2018 to 2019, the context surrounding these questions changed."
+    note: >
+      In 2018 the question was in the AFD section at the end of the sample adult interview; in
+      2019, early in the mental health questions. NCHS found no questionnaire or weighting
+      impact on the depression indicator.
+  - from: {release: "2018", table: samadult, name: ANX_1}
+    to: {release: "2019", table: adult, name: ANXFREQ_A}
+    relations: [renamed]
+    location: "Regularly Had Feelings of Worry, Nervousness, or Anxiety, p. 18"
+    quote: "While the text of the questions for this indicator was unchanged from 2018 to 2019, the context surrounding these questions changed."
+    note: >
+      As for depression, the question moved from the end of the interview (AFD) to the start of
+      the mental health questions. NCHS judged that the 2018-2019 difference in the worry
+      indicator may be partly due to the questionnaire redesign.
