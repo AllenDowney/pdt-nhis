@@ -16,7 +16,7 @@ citation: "National Center for Health Statistics. National Health Interview Surv
 # shipping anything that depends on it.
 terms:
   url: https://www.cdc.gov/nchs/policy/data-user-agreement.html
-  summary: 'PENDING: a person has not decided these terms. What NCHS says (Data User Agreement, https://www.cdc.gov/nchs/policy/data-user-agreement.html,
+  summary: 'What NCHS says (Data User Agreement, https://www.cdc.gov/nchs/policy/data-user-agreement.html,
     dated September 17, 2024): "National Center for Health Statistics (NCHS) offers survey data files for public-use,
     with some restrictions." "These confidentiality laws state the data collected by NCHS may be used only for statistical
     reporting and analysis." Users will "Use the data in this dataset for statistical reporting and analysis only",
@@ -26,10 +26,16 @@ terms:
     you signify your agreement to comply with the above-stated statutorily based requirements." The agreement says
     nothing about redistributing the files, and NCHS posts them on ftp.cdc.gov without registration. The documentation
     PDFs are federal works.'
-  data: unknown
-  documentation: unknown
-  metadata: unknown
-  llm_processing: unknown
+  data: ship
+  documentation: ship
+  metadata: ship
+  llm_processing: allowed
+  reviewed_by: Allen Downey
+  reviewed_on: '2026-11-20'
+  notice: 'Source: National Center for Health Statistics, National Health Interview Survey, public-use data files.
+    Use is subject to the NCHS Data User Agreement (https://www.cdc.gov/nchs/policy/data-user-agreement.html): the
+    data may be used only for statistical reporting and analysis, and users must not attempt to identify any person
+    or link the data to identifiable data.'
 dimensions:
   wave:
     label: survey year
