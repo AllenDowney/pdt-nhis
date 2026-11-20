@@ -1,0 +1,23 @@
+# Changes here will be overwritten by Copier; do not edit by hand.
+_commit: v0.1.0
+_src_path: /home/downey/PublicDataToolkit
+citation: National Center for Health Statistics. National Health Interview Survey,
+    <year>. Public-use data file and documentation. https://www.cdc.gov/nchs/nhis/documentation/index.html.
+dataset_id: nhis
+dataset_url: https://www.cdc.gov/nchs/nhis/index.html
+description: NCHS's annual household interview survey of the health of the US civilian
+    noninstitutionalized population, since 1957. This repo covers the sample adult
+    files on both sides of the 2019 questionnaire redesign.
+form_label: ''
+publisher_name: National Center for Health Statistics (NCHS), CDC
+publisher_url: https://www.cdc.gov/nchs/
+release_id: '2024'
+release_label: NHIS 2024 sample adult public-use file
+source_format: csv
+source_id: nhis-2024-adult-csv
+source_kind: data
+source_url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NHIS/2024/adult24csv.zip
+standard_version: '0.1'
+terms_url: https://www.cdc.gov/nchs/policy/data-user-agreement.html
+title: National Health Interview Survey (NHIS)
+wave_label: survey year
