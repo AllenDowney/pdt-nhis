@@ -270,6 +270,9 @@ releases:
   tables:
   - id: adult
     label: 'Sample adult file: one adult per household'
+    description: One row per sample adult. From 2019 NCHS selects one adult per household; in 2016-2018 it
+      selected one adult per family, so the sample adults before and after the redesign aren't chosen the
+      same way.
     sources:
     - nhis-2019-adult-csv
     - nhis-2019-adult-doc
@@ -284,7 +287,7 @@ releases:
         (Survey Description, "Variance Estimation"); NCHS''s example: svyset [pweight=wtfa_a], strata(pstrat) psu(ppsu).
         NCHS changed the weighting in 2019 and again later: nonresponse adjustment by multilevel models (2019),
         classification trees (RPMS, 2021-2022; ctree, 2023-2024), housing tenure added to the raking (2020),
-        CPS ASEC totals in place of ACS for 2021, and region in place of division (2022); NCHS says these
+        CPS ASEC totals for housing tenure, education and MSA by division in 2021, when ACS single-year totals weren''t released, and region in place of division (2022); NCHS says these
         changes "have the potential to impact comparisons of the weighted survey estimates over time"
         (2024 Survey Description, Weighting). To pool years, NCHS divides the weight by the number of years
         pooled. POVRATTC_A and RATCAT_A use imputed family income where it is missing (IMPINCFLG_A marks
@@ -300,6 +303,9 @@ releases:
   tables:
   - id: adult
     label: 'Sample adult file: one adult per household'
+    description: One row per sample adult. From 2019 NCHS selects one adult per household; in 2016-2018 it
+      selected one adult per family, so the sample adults before and after the redesign aren't chosen the
+      same way.
     sources:
     - nhis-2020-adult-csv
     - nhis-2020-adult-doc
@@ -314,7 +320,7 @@ releases:
         (Survey Description, "Variance Estimation"); NCHS''s example: svyset [pweight=wtfa_a], strata(pstrat) psu(ppsu).
         NCHS changed the weighting in 2019 and again later: nonresponse adjustment by multilevel models (2019),
         classification trees (RPMS, 2021-2022; ctree, 2023-2024), housing tenure added to the raking (2020),
-        CPS ASEC totals in place of ACS for 2021, and region in place of division (2022); NCHS says these
+        CPS ASEC totals for housing tenure, education and MSA by division in 2021, when ACS single-year totals weren''t released, and region in place of division (2022); NCHS says these
         changes "have the potential to impact comparisons of the weighted survey estimates over time"
         (2024 Survey Description, Weighting). To pool years, NCHS divides the weight by the number of years
         pooled. POVRATTC_A and RATCAT_A use imputed family income where it is missing (IMPINCFLG_A marks
@@ -330,6 +336,9 @@ releases:
   tables:
   - id: adult
     label: 'Sample adult file: one adult per household'
+    description: One row per sample adult. From 2019 NCHS selects one adult per household; in 2016-2018 it
+      selected one adult per family, so the sample adults before and after the redesign aren't chosen the
+      same way.
     sources:
     - nhis-2021-adult-csv
     - nhis-2021-adult-doc
@@ -344,7 +353,7 @@ releases:
         (Survey Description, "Variance Estimation"); NCHS''s example: svyset [pweight=wtfa_a], strata(pstrat) psu(ppsu).
         NCHS changed the weighting in 2019 and again later: nonresponse adjustment by multilevel models (2019),
         classification trees (RPMS, 2021-2022; ctree, 2023-2024), housing tenure added to the raking (2020),
-        CPS ASEC totals in place of ACS for 2021, and region in place of division (2022); NCHS says these
+        CPS ASEC totals for housing tenure, education and MSA by division in 2021, when ACS single-year totals weren''t released, and region in place of division (2022); NCHS says these
         changes "have the potential to impact comparisons of the weighted survey estimates over time"
         (2024 Survey Description, Weighting). To pool years, NCHS divides the weight by the number of years
         pooled. POVRATTC_A and RATCAT_A use imputed family income where it is missing (IMPINCFLG_A marks
@@ -360,6 +369,9 @@ releases:
   tables:
   - id: adult
     label: 'Sample adult file: one adult per household'
+    description: One row per sample adult. From 2019 NCHS selects one adult per household; in 2016-2018 it
+      selected one adult per family, so the sample adults before and after the redesign aren't chosen the
+      same way.
     sources:
     - nhis-2022-adult-csv
     - nhis-2022-adult-doc
@@ -374,7 +386,7 @@ releases:
         (Survey Description, "Variance Estimation"); NCHS''s example: svyset [pweight=wtfa_a], strata(pstrat) psu(ppsu).
         NCHS changed the weighting in 2019 and again later: nonresponse adjustment by multilevel models (2019),
         classification trees (RPMS, 2021-2022; ctree, 2023-2024), housing tenure added to the raking (2020),
-        CPS ASEC totals in place of ACS for 2021, and region in place of division (2022); NCHS says these
+        CPS ASEC totals for housing tenure, education and MSA by division in 2021, when ACS single-year totals weren''t released, and region in place of division (2022); NCHS says these
         changes "have the potential to impact comparisons of the weighted survey estimates over time"
         (2024 Survey Description, Weighting). To pool years, NCHS divides the weight by the number of years
         pooled. POVRATTC_A and RATCAT_A use imputed family income where it is missing (IMPINCFLG_A marks
@@ -390,6 +402,9 @@ releases:
   tables:
   - id: adult
     label: 'Sample adult file: one adult per household'
+    description: One row per sample adult. From 2019 NCHS selects one adult per household; in 2016-2018 it
+      selected one adult per family, so the sample adults before and after the redesign aren't chosen the
+      same way.
     sources:
     - nhis-2023-adult-csv
     - nhis-2023-adult-doc
@@ -404,7 +419,7 @@ releases:
         (Survey Description, "Variance Estimation"); NCHS''s example: svyset [pweight=wtfa_a], strata(pstrat) psu(ppsu).
         NCHS changed the weighting in 2019 and again later: nonresponse adjustment by multilevel models (2019),
         classification trees (RPMS, 2021-2022; ctree, 2023-2024), housing tenure added to the raking (2020),
-        CPS ASEC totals in place of ACS for 2021, and region in place of division (2022); NCHS says these
+        CPS ASEC totals for housing tenure, education and MSA by division in 2021, when ACS single-year totals weren''t released, and region in place of division (2022); NCHS says these
         changes "have the potential to impact comparisons of the weighted survey estimates over time"
         (2024 Survey Description, Weighting). To pool years, NCHS divides the weight by the number of years
         pooled. POVRATTC_A and RATCAT_A use imputed family income where it is missing (IMPINCFLG_A marks
@@ -420,6 +435,9 @@ releases:
   tables:
   - id: adult
     label: 'Sample adult file: one adult per household'
+    description: One row per sample adult. From 2019 NCHS selects one adult per household; in 2016-2018 it
+      selected one adult per family, so the sample adults before and after the redesign aren't chosen the
+      same way.
     sources:
     - nhis-2024-adult-csv
     - nhis-2024-adult-doc
@@ -434,7 +452,7 @@ releases:
         (Survey Description, "Variance Estimation"); NCHS''s example: svyset [pweight=wtfa_a], strata(pstrat) psu(ppsu).
         NCHS changed the weighting in 2019 and again later: nonresponse adjustment by multilevel models (2019),
         classification trees (RPMS, 2021-2022; ctree, 2023-2024), housing tenure added to the raking (2020),
-        CPS ASEC totals in place of ACS for 2021, and region in place of division (2022); NCHS says these
+        CPS ASEC totals for housing tenure, education and MSA by division in 2021, when ACS single-year totals weren''t released, and region in place of division (2022); NCHS says these
         changes "have the potential to impact comparisons of the weighted survey estimates over time"
         (2024 Survey Description, Weighting). To pool years, NCHS divides the weight by the number of years
         pooled. POVRATTC_A and RATCAT_A use imputed family income where it is missing (IMPINCFLG_A marks
