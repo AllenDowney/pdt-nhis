@@ -1,11 +1,11 @@
 {
- "pdt_version": "0.2.8",
+ "pdt_version": "0.2.9",
  "inputs_sha256": "850043cf4718980a1937138d558392ff9e0303152a51414ea664fe0d1552229b",
- "generator_sha256": "2d27e7c8e96fbe0b862ecfbe9506d6ed3e54df6a1f0fbdde6fc572eb4e2b25c6",
+ "generator_sha256": "4f734d0f9cde7b38adafc2335ffd6cd7e8164222ad16023c42a3b0bb0e598a2d",
  "dataset": "nhis",
  "skill": "health-data-source-nhis",
  "authored": "2026-11-20",
- "date": "2026-11-29",
+ "date": "2026-11-30",
  "repo_url": "https://github.com/AllenDowney/pdt-nhis",
  "agent_copy": "all",
  "files": [
