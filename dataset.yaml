@@ -42,7 +42,7 @@ terms:
   metadata: ship
   llm_processing: allowed
   reviewed_by: Allen Downey
-  reviewed_on: '2026-11-20'
+  reviewed_on: '2026-11-29'
   notice: 'Source: National Center for Health Statistics, National Health Interview Survey, public-use data files.
     Use is subject to the NCHS Data User Agreement (https://www.cdc.gov/nchs/policy/data-user-agreement.html): the
     data may be used only for statistical reporting and analysis, and users must not attempt to identify any person
