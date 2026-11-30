@@ -2,7 +2,7 @@
 
 Metadata for the [National Health Interview Survey (NHIS)](https://www.cdc.gov/nchs/nhis/index.html), built to the [PublicDataToolkit](https://github.com/AllenDowney/PublicDataToolkit) standard.
 
-**Status:** a slice of about 25 variables from the sample adult files for 2016–2024 (231 records, 170 links), built locally. The terms haven't been decided, so nothing here ships yet.
+**Status:** selected variables, about 25, from the sample adult files for 2016–2024, with the person and family files for 2016–2018 (231 records).
 
 <!-- The sections below are required, in this order (STANDARD.md §2.3; pdt check C11). Replace each placeholder. -->
 
@@ -21,7 +21,7 @@ Across the 2019 redesign, variables are linked only where NCHS says the question
 
 ## Terms of use
 
-The terms are the NCHS Data User Agreement, https://www.cdc.gov/nchs/policy/data-user-agreement.html. It limits the data to statistical reporting and analysis, and forbids any attempt to identify a person, linking to identifiable data, and research on re-identification. It says nothing about redistribution. Allen Downey reviewed the terms on 2026-11-20: the metadata, the documentation and the common-format data ship, with this notice:
+The terms are the NCHS Data User Agreement, https://www.cdc.gov/nchs/policy/data-user-agreement.html. It limits the data to statistical reporting and analysis, and forbids any attempt to identify a person, linking to identifiable data, and research on re-identification. pdt-nhis shares NCHS's files and its own documentation of them under CDC's [policy on the use of its materials](https://www.cdc.gov/other/agencymaterials.html), as [`dataset.yaml`](dataset.yaml) explains (terms reviewed 2026-11-20), with this notice:
 
 > Source: National Center for Health Statistics, National Health Interview Survey, public-use data files. Use is subject to the NCHS Data User Agreement (https://www.cdc.gov/nchs/policy/data-user-agreement.html): the data may be used only for statistical reporting and analysis, and users must not attempt to identify any person or link the data to identifiable data.
 

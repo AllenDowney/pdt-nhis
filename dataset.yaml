@@ -5,28 +5,39 @@ id: nhis
 kind: survey   # STANDARD.md §2.1: survey, administrative or portal
 domain: health   # STANDARD.md §2.1: broad subject area, for exports and catalogs
 title: "National Health Interview Survey (NHIS)"
+short_title: NHIS
 publisher:
   name: "National Center for Health Statistics (NCHS), CDC"
+  short_name: NCHS
   url: "https://www.cdc.gov/nchs/"
 url: "https://www.cdc.gov/nchs/nhis/index.html"
-description: "NCHS\u0027s annual household interview survey of the health of the US civilian noninstitutionalized population, since 1957. This repo covers the sample adult files on both sides of the 2019 questionnaire redesign."
-citation: "National Center for Health Statistics. National Health Interview Survey, \u003cyear\u003e. Public-use data file and documentation. https://www.cdc.gov/nchs/nhis/documentation/index.html."
+scope: "chosen for research on mental health, health behaviors and demographics in adults, from the sample adult files on both sides of the 2019 redesign, with the person and family files for 2016-2018"
+description: "NCHS\u0027s annual household interview survey of the health of the US civilian noninstitutionalized population, conducted since 1957. In 2019 NCHS redesigned the questionnaire and the files: from 2019 one adult per household answers the sample adult questionnaire, and much of its content rotates from year to year."
+citation: "National Center for Health Statistics. National Health Interview Survey, [survey year]. Public-use data file and documentation. https://www.cdc.gov/nchs/nhis/documentation/index.html."
 # Terms are decided by a person, never by an agent or this template (STANDARD.md §8).
 # Quote what the terms pages say in `summary`, then have a person set each field
 # to ship or build-only and fill reviewed_by and reviewed_on. `unknown` blocks
 # shipping anything that depends on it.
 terms:
   url: https://www.cdc.gov/nchs/policy/data-user-agreement.html
-  summary: 'What NCHS says (Data User Agreement, https://www.cdc.gov/nchs/policy/data-user-agreement.html,
+  summary: 'The NCHS Data User Agreement (https://www.cdc.gov/nchs/policy/data-user-agreement.html,
     dated September 17, 2024): "National Center for Health Statistics (NCHS) offers survey data files for public-use,
     with some restrictions." "These confidentiality laws state the data collected by NCHS may be used only for statistical
     reporting and analysis." Users will "Use the data in this dataset for statistical reporting and analysis only",
     "Make no attempt to learn the identity of any person or establishment included in these data", "Not link this
     dataset with individually identifiable data from other NCHS or non-NCHS datasets", and "Not engage in any efforts
     to assess disclosure methodologies ... or any research on methods of re-identification". "By using these data
-    you signify your agreement to comply with the above-stated statutorily based requirements." The agreement says
-    nothing about redistributing the files, and NCHS posts them on ftp.cdc.gov without registration. The documentation
-    PDFs are federal works.'
+    you signify your agreement to comply with the above-stated statutorily based requirements."'
+  basis: >
+    NCHS's public-use data files and documentation are US government works. CDC's policy on the
+    use of its materials (https://www.cdc.gov/other/agencymaterials.html) says most material on
+    CDC's websites is in the public domain and may be reproduced if the agency is credited, no
+    endorsement is implied, the substantive content isn't changed, and readers are told the
+    material is available free from the agency. The policy names CDC's websites, not data
+    files; pdt-nhis reads it as covering NCHS's public-use files, which CDC publishes there, as
+    pdt-nsfg does. pdt-nhis credits NCHS and says NCHS hasn't endorsed it; its converted data
+    keep NCHS's values, and its corrections are kept apart from NCHS's text; and its pages link
+    to NCHS's free copies of every file.
   data: ship
   documentation: ship
   metadata: ship
@@ -99,11 +110,8 @@ releases:
       - FMX
       table: family
     design:
-      note: The person file has its own weight (WTFA), strata and PSU, not in this slice. For sample adults, join
-        to samadult and use WTFA_SA. PSTRAT and PPSU are masked, public-use versions of the design variables (Survey
-        Description, "Variance Estimation"); NCHS uses Taylor series linearization, e.g. Stata svyset [pweight=wtfa_sa],
-        strata(pstrat) psu(ppsu). The 2016 sample design began a new set of PSTRAT and PPSU values, unrelated to
-        2006-2015's STRAT_P and PSU_P; Appendix IV covers pooling years.
+      note: The person file has its own weight (WTFA) and design variables, which pdt-nhis doesn't include.
+        For sample adults, link to the sample adult file and use its weight, WTFA_SA, and design variables.
   - id: family
     label: Family file
     sources:
@@ -113,8 +121,8 @@ releases:
     - HHX
     - FMX
     design:
-      note: The family file has its own weight (WTFAM), not in this slice. For sample adults, join to samadult and
-        use WTFA_SA.
+      note: The family file has its own weight (WTFAM), which pdt-nhis doesn't include. For sample adults, link
+        to the sample adult file and use its weight, WTFA_SA.
 - id: '2017'
   label: NHIS 2017 public-use files (before the 2019 redesign)
   status: current
@@ -170,11 +178,8 @@ releases:
       - FMX
       table: family
     design:
-      note: The person file has its own weight (WTFA), strata and PSU, not in this slice. For sample adults, join
-        to samadult and use WTFA_SA. PSTRAT and PPSU are masked, public-use versions of the design variables (Survey
-        Description, "Variance Estimation"); NCHS uses Taylor series linearization, e.g. Stata svyset [pweight=wtfa_sa],
-        strata(pstrat) psu(ppsu). The 2016 sample design began a new set of PSTRAT and PPSU values, unrelated to
-        2006-2015's STRAT_P and PSU_P; Appendix IV covers pooling years.
+      note: The person file has its own weight (WTFA) and design variables, which pdt-nhis doesn't include.
+        For sample adults, link to the sample adult file and use its weight, WTFA_SA, and design variables.
   - id: family
     label: Family file
     sources:
@@ -184,8 +189,8 @@ releases:
     - HHX
     - FMX
     design:
-      note: The family file has its own weight (WTFAM), not in this slice. For sample adults, join to samadult and
-        use WTFA_SA.
+      note: The family file has its own weight (WTFAM), which pdt-nhis doesn't include. For sample adults, link
+        to the sample adult file and use its weight, WTFA_SA.
 - id: '2018'
   label: NHIS 2018 public-use files (before the 2019 redesign)
   status: current
@@ -242,11 +247,8 @@ releases:
       - FMX
       table: family
     design:
-      note: The person file has its own weight (WTFA), strata and PSU, not in this slice. For sample adults, join
-        to samadult and use WTFA_SA. PSTRAT and PPSU are masked, public-use versions of the design variables (Survey
-        Description, "Variance Estimation"); NCHS uses Taylor series linearization, e.g. Stata svyset [pweight=wtfa_sa],
-        strata(pstrat) psu(ppsu). The 2016 sample design began a new set of PSTRAT and PPSU values, unrelated to
-        2006-2015's STRAT_P and PSU_P; Appendix IV covers pooling years.
+      note: The person file has its own weight (WTFA) and design variables, which pdt-nhis doesn't include.
+        For sample adults, link to the sample adult file and use its weight, WTFA_SA, and design variables.
   - id: family
     label: Family file
     sources:
@@ -256,8 +258,8 @@ releases:
     - HHX
     - FMX
     design:
-      note: The family file has its own weight (WTFAM), not in this slice. For sample adults, join to samadult and
-        use WTFA_SA.
+      note: The family file has its own weight (WTFAM), which pdt-nhis doesn't include. For sample adults, link
+        to the sample adult file and use its weight, WTFA_SA.
 - id: '2019'
   label: NHIS 2019 sample adult public-use file (after the 2019 redesign)
   status: current

@@ -156,7 +156,12 @@ def build_variable(name, table, release, entry, col, measure, spec, fmt):
         record["label"] = entry["label"]
     fields = {"measure": hand}
     question = (entry.get("question") or "").strip()
-    if question and question.lower() != "recode":
+    if question and measure in ("identifier", "weight"):
+        # The 2016-2018 layouts give IDs a "question" that only repeats the label ("Household Number");
+        # nobody was asked it.
+        if question.lower() != (entry.get("label") or "").strip().lower():
+            record["description"] = question
+    elif question and question.lower() != "recode":
         q = {"text": question}
         if entry.get("question_id"):
             q["number"] = entry["question_id"]
@@ -187,7 +192,7 @@ def build_variable(name, table, release, entry, col, measure, spec, fmt):
     if values:
         record["values"] = values
         fields["values"] = {"origin": "rule", "rule": "nhis_dictionary_values", "rule_version": RULE_VERSION, "source": dd,
-                            "note": "Codes and labels from the documentation; ranges go in valid_range"
+                            "note": "Codes and labels from the documentation; a range of values the documentation gives is the valid range"
                                     + ("; n is the codebook's unweighted frequency." if fmt == "codebook" else ".")}
     if valid_range:
         record["valid_range"] = valid_range
@@ -302,8 +307,8 @@ def build_links(spec, records):
                                        "note": f"Same name in the {ra} and {rb} documentation, compared field by field "
                                                "(label, question text, universe, codes and their labels, valid range). "
                                                "NCHS doesn't assert this link."}}
-                    if notes:
-                        link["note"] = "; ".join(notes)
+                    # The comparison's details go to the build report, not into a note on the link: the site
+                    # shows what changed from the records, and a link note reads as a finding beyond them.
                     links.append(link)
                     if relations != ["same_item"]:
                         lines.append(f"- `{table}/{name}` {ra} -> {rb}: {', '.join(relations)}; {'; '.join(notes)[:300]}")

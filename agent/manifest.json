@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.2.1",
- "inputs_sha256": "a390747f3fcf71b4fef8142880d11ebff04a172ea90b4c27727039542eca1b6d",
- "generator_sha256": "5bd837fcfa83e3bb04c37847b6e1662f093b130380ce5a4ef1067334b670c30d",
+ "pdt_version": "0.2.6",
+ "inputs_sha256": "511f24aae844c04360261224fd229d9f732d70053c698fc28baa48e056f64d66",
+ "generator_sha256": "2fcd048f45b3dea8a69792e087e403eaa4d25e6b00d13b71730d62c9c9357e63",
  "dataset": "nhis",
  "max_tokens": 20000,
  "shards": [
@@ -29,13 +29,13 @@
      "path": "shards/table/2016-samadult.jsonl",
      "form": "jsonl",
      "variables": 22,
-     "tokens": 7867
+     "tokens": 7764
     },
     {
      "path": "shards/table/2016-samadult.txt",
      "form": "txt",
      "variables": 22,
-     "tokens": 998
+     "tokens": 1040
     }
    ]
   },
@@ -63,13 +63,13 @@
      "path": "shards/table/2016-person.jsonl",
      "form": "jsonl",
      "variables": 5,
-     "tokens": 1863
+     "tokens": 1760
     },
     {
      "path": "shards/table/2016-person.txt",
      "form": "txt",
      "variables": 5,
-     "tokens": 260
+     "tokens": 302
     }
    ]
   },
@@ -97,13 +97,13 @@
      "path": "shards/table/2016-family.jsonl",
      "form": "jsonl",
      "variables": 4,
-     "tokens": 1650
+     "tokens": 1576
     },
     {
      "path": "shards/table/2016-family.txt",
      "form": "txt",
      "variables": 4,
-     "tokens": 291
+     "tokens": 329
     }
    ]
   },
@@ -131,13 +131,13 @@
      "path": "shards/table/2017-samadult.jsonl",
      "form": "jsonl",
      "variables": 22,
-     "tokens": 7868
+     "tokens": 7765
     },
     {
      "path": "shards/table/2017-samadult.txt",
      "form": "txt",
      "variables": 22,
-     "tokens": 998
+     "tokens": 1040
     }
    ]
   },
@@ -165,13 +165,13 @@
      "path": "shards/table/2017-person.jsonl",
      "form": "jsonl",
      "variables": 5,
-     "tokens": 1863
+     "tokens": 1760
     },
     {
      "path": "shards/table/2017-person.txt",
      "form": "txt",
      "variables": 5,
-     "tokens": 260
+     "tokens": 302
     }
    ]
   },
@@ -199,13 +199,13 @@
      "path": "shards/table/2017-family.jsonl",
      "form": "jsonl",
      "variables": 4,
-     "tokens": 1650
+     "tokens": 1576
     },
     {
      "path": "shards/table/2017-family.txt",
      "form": "txt",
      "variables": 4,
-     "tokens": 291
+     "tokens": 329
     }
    ]
   },
@@ -233,13 +233,13 @@
      "path": "shards/table/2018-samadult.jsonl",
      "form": "jsonl",
      "variables": 24,
-     "tokens": 8836
+     "tokens": 8733
     },
     {
      "path": "shards/table/2018-samadult.txt",
      "form": "txt",
      "variables": 24,
-     "tokens": 1090
+     "tokens": 1132
     }
    ]
   },
@@ -267,13 +267,13 @@
      "path": "shards/table/2018-person.jsonl",
      "form": "jsonl",
      "variables": 5,
-     "tokens": 1863
+     "tokens": 1760
     },
     {
      "path": "shards/table/2018-person.txt",
      "form": "txt",
      "variables": 5,
-     "tokens": 260
+     "tokens": 302
     }
    ]
   },
@@ -301,13 +301,13 @@
      "path": "shards/table/2018-family.jsonl",
      "form": "jsonl",
      "variables": 4,
-     "tokens": 1675
+     "tokens": 1601
     },
     {
      "path": "shards/table/2018-family.txt",
      "form": "txt",
      "variables": 4,
-     "tokens": 291
+     "tokens": 329
     }
    ]
   },
@@ -521,7 +521,7 @@
   {
    "path": "variables.txt",
    "variables": 63,
-   "tokens": 2840
+   "tokens": 2962
   }
  ]
 }

@@ -1,12 +1,12 @@
 {
- "pdt_version": "0.2.0",
- "inputs_sha256": "a390747f3fcf71b4fef8142880d11ebff04a172ea90b4c27727039542eca1b6d",
- "generator_sha256": "145ba727cc4ab297108ab017fcad0b6804cbfe9e453226d74d85e74ff8d99517",
+ "pdt_version": "0.2.6",
+ "inputs_sha256": "511f24aae844c04360261224fd229d9f732d70053c698fc28baa48e056f64d66",
+ "generator_sha256": "0d7265373110078e91b68664ea44c66f3409d54473c540354b6ffbb45abd6407",
  "dataset": "nhis",
  "skill": "health-data-source-nhis",
  "authored": "2026-11-20",
- "date": "2026-11-20",
- "repo_url": null,
+ "date": "2026-11-29",
+ "repo_url": "https://github.com/AllenDowney/pdt-nhis",
  "agent_copy": "all",
  "files": [
   "health-data-source-nhis/SKILL.md",

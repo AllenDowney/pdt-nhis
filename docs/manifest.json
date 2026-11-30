@@ -1,12 +1,11 @@
 {
- "pdt_version": "0.2.1",
- "inputs_sha256": "a390747f3fcf71b4fef8142880d11ebff04a172ea90b4c27727039542eca1b6d",
- "generator_sha256": "5bd837fcfa83e3bb04c37847b6e1662f093b130380ce5a4ef1067334b670c30d",
+ "pdt_version": "0.2.6",
+ "inputs_sha256": "511f24aae844c04360261224fd229d9f732d70053c698fc28baa48e056f64d66",
+ "generator_sha256": "2fcd048f45b3dea8a69792e087e403eaa4d25e6b00d13b71730d62c9c9357e63",
  "dataset": "nhis",
  "files": [
   ".nojekyll",
   "about.html",
-  "changes/2016--2017.html",
   "changes/2017--2018.html",
   "changes/2018--2019.html",
   "changes/2019--2020.html",
