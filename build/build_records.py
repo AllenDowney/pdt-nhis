@@ -51,7 +51,7 @@ RAW = ROOT / "data" / "raw"
 INTERIM = ROOT / "data" / "interim"
 META = ROOT / "metadata"
 DATASET = "nhis"
-RULE_VERSION = "0.1"
+RULE_VERSION = "0.2"   # 0.2 (2026-11-29): "<x> status unknown" is unknown; plainer notes
 LINK_RULE, LINK_RULE_VERSION = "nhis_identical_documentation", "0.1"
 EVALUATION = "nhis-2019-redesign-evaluation"
 
@@ -81,7 +81,10 @@ def text_of(pdf):
 MISSING = [(re.compile(r"^refused$", re.I), ["refused"]),
            (re.compile(r"^not ascertained$", re.I), ["no_answer"]),
            (re.compile(r"^don'?t know$", re.I), ["dk"]),
-           (re.compile(r"^unknown\b", re.I), ["unknown"])]
+           (re.compile(r"^unknown\b", re.I), ["unknown"]),
+           # A whole status unknown ("Drinking status unknown"); a partial one with a comma
+           # ("Smoker, current status unknown") says something and stays an answer.
+           (re.compile(r"^\w+ status unknown$", re.I), ["unknown"])]
 
 
 def missing_types(label):
@@ -239,7 +242,8 @@ def set_flags(records, entries, spec, release):
                 rec["provenance"]["fields"]["flag_for"] = {
                     "origin": "rule", "rule": "nhis_flag_from_sources", "rule_version": RULE_VERSION,
                     "source": doc_source(release, table),
-                    "note": f"{flag} imputes {f['imputes']}; these variables' Sources include it (build/slice.yaml)."}
+                    "note": f"{flag} marks where NCHS imputed family income ({f['imputes']}, not included here); "
+                            "it flags the variables whose documented sources include that income."}
 
 
 # ---------------------------------------------------------------- links

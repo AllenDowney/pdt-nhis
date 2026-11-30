@@ -1,6 +1,6 @@
 {
  "pdt_version": "0.2.6",
- "inputs_sha256": "511f24aae844c04360261224fd229d9f732d70053c698fc28baa48e056f64d66",
+ "inputs_sha256": "17eecd4406cea0dbf23becbbb22bb8ac312512698c24935bc76e579f7f72eb3d",
  "generator_sha256": "2fcd048f45b3dea8a69792e087e403eaa4d25e6b00d13b71730d62c9c9357e63",
  "dataset": "nhis",
  "spec": "0.1.0",
@@ -25,7 +25,7 @@
    "provenance_fields": 177,
    "open_ranges": 1,
    "numeric_code_labels": 18,
-   "missing_codes": 32,
+   "missing_codes": 33,
    "links": 170
   },
   "2017": {
@@ -36,7 +36,7 @@
    "provenance_fields": 177,
    "open_ranges": 1,
    "numeric_code_labels": 18,
-   "missing_codes": 32,
+   "missing_codes": 33,
    "links": 170
   },
   "2018": {
@@ -47,7 +47,7 @@
    "provenance_fields": 189,
    "open_ranges": 1,
    "numeric_code_labels": 20,
-   "missing_codes": 38,
+   "missing_codes": 39,
    "links": 170
   },
   "2019": {
@@ -69,7 +69,7 @@
    "provenance_fields": 121,
    "open_ranges": 1,
    "numeric_code_labels": 15,
-   "missing_codes": 33,
+   "missing_codes": 34,
    "links": 170
   },
   "2021": {
@@ -91,7 +91,7 @@
    "provenance_fields": 127,
    "open_ranges": 1,
    "numeric_code_labels": 16,
-   "missing_codes": 32,
+   "missing_codes": 33,
    "links": 170
   },
   "2023": {
@@ -113,7 +113,7 @@
    "provenance_fields": 171,
    "open_ranges": 1,
    "numeric_code_labels": 23,
-   "missing_codes": 55,
+   "missing_codes": 56,
    "links": 170
   }
  }
