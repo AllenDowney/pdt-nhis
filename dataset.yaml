@@ -55,6 +55,7 @@ dimensions:
       one sample adult file. After 2019 much content rotates, so some variables appear only in some years.'
 releases:
 - id: '2016'
+  kind: wave
   label: NHIS 2016 public-use files (before the 2019 redesign)
   status: current
   sources:
@@ -123,6 +124,7 @@ releases:
       note: The family file has its own weight (WTFAM), which pdt-nhis doesn't include. For sample adults, link
         to the sample adult file and use its weight, WTFA_SA.
 - id: '2017'
+  kind: wave
   label: NHIS 2017 public-use files (before the 2019 redesign)
   status: current
   sources:
@@ -191,6 +193,7 @@ releases:
       note: The family file has its own weight (WTFAM), which pdt-nhis doesn't include. For sample adults, link
         to the sample adult file and use its weight, WTFA_SA.
 - id: '2018'
+  kind: wave
   label: NHIS 2018 public-use files (before the 2019 redesign)
   status: current
   sources:
@@ -260,6 +263,7 @@ releases:
       note: The family file has its own weight (WTFAM), which pdt-nhis doesn't include. For sample adults, link
         to the sample adult file and use its weight, WTFA_SA.
 - id: '2019'
+  kind: wave
   label: NHIS 2019 sample adult public-use file (after the 2019 redesign)
   status: current
   sources:
@@ -294,6 +298,7 @@ releases:
         which); NCHS''s separate imputed income files hold 10 multiply imputed values, which pdt-nhis
         doesn''t include.'
 - id: '2020'
+  kind: wave
   label: NHIS 2020 sample adult public-use file (after the 2019 redesign)
   status: current
   sources:
@@ -327,6 +332,7 @@ releases:
         which); NCHS''s separate imputed income files hold 10 multiply imputed values, which pdt-nhis
         doesn''t include.'
 - id: '2021'
+  kind: wave
   label: NHIS 2021 sample adult public-use file (after the 2019 redesign)
   status: current
   sources:
@@ -360,6 +366,7 @@ releases:
         which); NCHS''s separate imputed income files hold 10 multiply imputed values, which pdt-nhis
         doesn''t include.'
 - id: '2022'
+  kind: wave
   label: NHIS 2022 sample adult public-use file (after the 2019 redesign)
   status: current
   sources:
@@ -393,6 +400,7 @@ releases:
         which); NCHS''s separate imputed income files hold 10 multiply imputed values, which pdt-nhis
         doesn''t include.'
 - id: '2023'
+  kind: wave
   label: NHIS 2023 sample adult public-use file (after the 2019 redesign)
   status: current
   sources:
@@ -426,6 +434,7 @@ releases:
         which); NCHS''s separate imputed income files hold 10 multiply imputed values, which pdt-nhis
         doesn''t include.'
 - id: '2024'
+  kind: wave
   label: NHIS 2024 sample adult public-use file (after the 2019 redesign)
   status: current
   sources:

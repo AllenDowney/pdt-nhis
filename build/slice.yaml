@@ -150,3 +150,9 @@ publisher_links:
     note: >
       EDUC_A's codes 10 (professional school degree) and 11 (doctoral degree) become EDUCP_A's
       code 10, relabeled "Professional School or Doctoral degree"; codes 0-9 and 97-99 are the same.
+
+# Roles (STANDARD §4.1) that rule nhis_role can't read from the documentation (Claude, PublicDataToolkit Task 82,
+# 2026-12-02).
+roles:
+  SEX_A: {role: recode, note: "NCHS's 2023 and 2024 codebooks mark SEX_A a recode; the 2019-2022 codebooks don't say, and the variable is the same"}
+  AGEP_A: {role: recode, note: "NCHS's 2023 and 2024 codebooks mark AGEP_A a recode (top-coded age); the 2019-2022 codebooks don't say"}

@@ -229,6 +229,30 @@ def check(record, col):
     return out
 
 
+ROLE_OF_TYPE = {"weight": "weight", "design": "design", "recode": "recode", "response": "answer"}
+ADMINISTRATIVE = {"SRVY_YR"}
+
+
+def set_role(rec, spec):
+    """Rule nhis_role: the record's role (STANDARD §4.1). Identifiers by measure; a variable with flag_for is a
+    flag; the survey year is administrative (its "question" is a label); otherwise the variable type gives weight,
+    design, recode and answer. A variable the rule can't place takes build/slice.yaml's roles (hand). The role's
+    provenance isn't recorded per record: v0.4.0's schema has no provenance field for `role` (reported to main)."""
+    name = rec["name"]
+    if rec.get("measure") == "identifier":
+        role = "identifier"
+    elif rec.get("flag_for"):
+        role = "flag"
+    elif name in ADMINISTRATIVE:
+        role = "administrative"
+    elif rec.get("variable_type") in ROLE_OF_TYPE:
+        role = ROLE_OF_TYPE[rec["variable_type"]]
+    else:
+        role = (spec.get("roles") or {}).get(name, {}).get("role")
+    if role:
+        rec["role"] = role
+
+
 def set_flags(records, entries, spec, release):
     """Rule nhis_flag_from_sources: a flag imputing X flags the table's variables whose Sources include X."""
     for flag, f in (spec.get("flags") or {}).items():
@@ -355,6 +379,9 @@ def main():
                 write_jsonl(META / "releases" / release / table / "variables.jsonl", recs)
                 summary.append(f"| {release} | {table} | {len(recs)} | {len(frame):,} | {', '.join(absent) or '-'} |")
             set_flags(records, entries, spec, release)
+            for (rel, _t, _n), rec in records.items():
+                if rel == release:
+                    set_role(rec, spec)
             for table in era["tables"]:  # rewrite after flags are set
                 write_jsonl(META / "releases" / release / table / "variables.jsonl",
                             [r for (rel, t2, n), r in records.items() if rel == release and t2 == table])
