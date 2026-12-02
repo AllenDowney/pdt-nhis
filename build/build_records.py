@@ -236,9 +236,9 @@ ADMINISTRATIVE = {"SRVY_YR"}
 def set_role(rec, spec):
     """Rule nhis_role: the record's role (STANDARD §4.1). Identifiers by measure; a variable with flag_for is a
     flag; the survey year is administrative (its "question" is a label); otherwise the variable type gives weight,
-    design, recode and answer. A variable the rule can't place takes build/slice.yaml's roles (hand). The role's
-    provenance isn't recorded per record: v0.4.0's schema has no provenance field for `role` (reported to main)."""
+    design, recode and answer. A variable the rule can't place takes build/slice.yaml's roles (hand)."""
     name = rec["name"]
+    how = "rule"
     if rec.get("measure") == "identifier":
         role = "identifier"
     elif rec.get("flag_for"):
@@ -248,9 +248,16 @@ def set_role(rec, spec):
     elif rec.get("variable_type") in ROLE_OF_TYPE:
         role = ROLE_OF_TYPE[rec["variable_type"]]
     else:
-        role = (spec.get("roles") or {}).get(name, {}).get("role")
+        role, how = (spec.get("roles") or {}).get(name, {}).get("role"), "hand"
     if role:
         rec["role"] = role
+        rec["provenance"]["fields"]["role"] = (
+            {"origin": "rule", "rule": "nhis_role", "rule_version": RULE_VERSION,
+             "note": "Identifiers by measure; a variable with flag_for is a flag; SRVY_YR is administrative; otherwise "
+                     "the variable type gives weight, design, recode and answer."}
+            if how == "rule" else
+            {"origin": "hand", "author": "Claude (PublicDataToolkit Task 82)", "date": "2026-12-02",
+             "note": spec["roles"][name]["note"]})
 
 
 def set_flags(records, entries, spec, release):
