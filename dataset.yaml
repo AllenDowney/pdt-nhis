@@ -47,6 +47,16 @@ terms:
     Use is subject to the NCHS Data User Agreement (https://www.cdc.gov/nchs/policy/data-user-agreement.html): the
     data may be used only for statistical reporting and analysis, and users must not attempt to identify any person
     or link the data to identifiable data.'
+pooling:
+  text: 'Concatenate the years and divide each sample weight by the number of years pooled; "The new sampling
+    weight variable MUST account for number of years of data pooled". PSTRAT and PPSU are used as they are for each
+    year. Pooling 2020 with 2019 takes 2020''s partial weight WTSA_P, in a separate file not in pdt-nhis, in place of
+    WTFA_A (2021 Survey Description, Table 6). For 2016-2018, the 2018 Survey Description (Appendix IV) gives the same
+    division and treats years pooled within one sample design period "like a single year of data with a larger sample
+    size" for variance estimation. Files are merged within each year before years are pooled.'
+  source: nhis-2024-survey-description
+  location: '"Applying Sample Weight and Variance Estimation Variables in Analysis", Table 6 and Scenario 1 (pages
+    47-48)'
 dimensions:
   wave:
     label: survey year
