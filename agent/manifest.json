@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.4.2",
- "inputs_sha256": "801669a873d2fdca509aebf711a5ccd964c74804430330e347d2e9b7b78311b0",
- "generator_sha256": "cc3e2a5bd255a7a81368f454d6ccdd247fbe61ac41fb959dfa1423774bb91512",
+ "pdt_version": "0.5.0",
+ "inputs_sha256": "021d4bc13486abd6d97fac0fe2c1924e807ba68ad1879d1d5af3a065153c6817",
+ "generator_sha256": "276a2da125e2647666ed14e612f61b59be0d6f81dacd0925714bc994e39c11ca",
  "dataset": "nhis",
  "max_tokens": 20000,
  "shards": [
