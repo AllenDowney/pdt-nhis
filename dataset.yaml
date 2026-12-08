@@ -62,6 +62,92 @@ pooling:
 # Names this repository defines end with _H (STANDARD.md §5.7): OBESE_H, for pdt-nhis #5 (2026-12-08).
 naming:
   derived_suffix: _H
+# Concepts across the 2019 redesign (STANDARD.md §5.6; pdt-nhis #5). NCHS's redesign evaluation states no link for
+# these and NCHS publishes no 2018-2019 crosswalk, so each is this repository's judgment from the two eras' labels.
+# The sample adult table is samadult through 2018 and adult from 2019; members name their table.
+concepts:
+  - id: sex
+    table: adult
+    label: Sex of the sample adult
+    unit: "code: 1 male, 2 female"
+    members:
+      - {release: "2016", name: SEX, table: samadult}
+      - {release: "2017", name: SEX, table: samadult}
+      - {release: "2018", name: SEX, table: samadult}
+      - {release: "2019", name: SEX_A}
+      - {release: "2020", name: SEX_A}
+      - {release: "2021", name: SEX_A}
+      - {release: "2022", name: SEX_A}
+      - {release: "2023", name: SEX_A}
+      - {release: "2024", name: SEX_A}
+      - {release: "2025", name: SEX_A}
+    note: >-
+      NCHS's labels: "Sex" (SEX, 2016-2018) and "Sex of Sample Adult" (SEX_A, 2019-2025); both code 1 Male and
+      2 Female. SEX_A also has 7 Refused, 8 Not Ascertained and 9 Don't Know, which SEX doesn't. Sample adults were
+      chosen one per family through 2018 and one per household from 2019.
+    origin: {origin: hand, author: Claude (PublicDataToolkit Task 94), date: "2026-12-08", note: "From both eras' NCHS labels and codes; NCHS states no link across the 2019 redesign (pdt-nhis #5)."}
+  - id: age
+    table: adult
+    label: Age of the sample adult, top-coded at 85
+    unit: years (85 means 85 or older)
+    members:
+      - {release: "2016", name: AGE_P, table: samadult}
+      - {release: "2017", name: AGE_P, table: samadult}
+      - {release: "2018", name: AGE_P, table: samadult}
+      - {release: "2019", name: AGEP_A}
+      - {release: "2020", name: AGEP_A}
+      - {release: "2021", name: AGEP_A}
+      - {release: "2022", name: AGEP_A}
+      - {release: "2023", name: AGEP_A}
+      - {release: "2024", name: AGEP_A}
+      - {release: "2025", name: AGEP_A}
+    note: >-
+      NCHS's labels: "Age" (AGE_P, 2016-2018) and "Age of SA (top coded)" (AGEP_A, 2019-2025); both top-code at 85
+      ("85+ years"). AGEP_A also has 97-99 for Refused, Not Ascertained and Don't Know.
+    origin: {origin: hand, author: Claude (PublicDataToolkit Task 94), date: "2026-12-08", note: "From both eras' NCHS labels and codes; NCHS states no link across the 2019 redesign (pdt-nhis #5)."}
+  - id: sample_adult_weight
+    table: adult
+    label: Final annual weight of the sample adult
+    unit: persons represented
+    members:
+      - {release: "2016", name: WTFA_SA, table: samadult}
+      - {release: "2017", name: WTFA_SA, table: samadult}
+      - {release: "2018", name: WTFA_SA, table: samadult}
+      - {release: "2019", name: WTFA_A}
+      - {release: "2020", name: WTFA_A}
+      - {release: "2021", name: WTFA_A}
+      - {release: "2022", name: WTFA_A}
+      - {release: "2023", name: WTFA_A}
+      - {release: "2024", name: WTFA_A}
+      - {release: "2025", name: WTFA_A}
+    note: >-
+      NCHS's labels: "Weight - Final Annual" for both WTFA_SA (2016-2018) and WTFA_A (2019-2025). The method
+      changed in 2019 (redesign evaluation: nonresponse adjustment by multilevel models, and calibration to ACS
+      totals for education, Census division and MSA as well as age, sex and race and ethnicity), so estimates
+      may shift between 2018 and 2019 for that reason alone. load(design=True) already picks each release's weight.
+    origin: {origin: hand, author: Claude (PublicDataToolkit Task 94), date: "2026-12-08", note: "From both eras' NCHS labels and codes; NCHS states no link across the 2019 redesign (pdt-nhis #5)."}
+  - id: obese
+    table: adult
+    label: Obese (BMI 30 or more), from self-reported height and weight
+    unit: "code: 1 obese, 0 not obese"
+    members:
+      - {release: "2016", name: OBESE_H, table: samadult}
+      - {release: "2017", name: OBESE_H, table: samadult}
+      - {release: "2018", name: OBESE_H, table: samadult}
+      - {release: "2019", name: OBESE_H}
+      - {release: "2020", name: OBESE_H}
+      - {release: "2021", name: OBESE_H}
+      - {release: "2022", name: OBESE_H}
+      - {release: "2023", name: OBESE_H}
+      - {release: "2024", name: OBESE_H}
+      - {release: "2025", name: OBESE_H}
+    note: >-
+      This repository's OBESE_H in both eras (derived; build/slice.yaml): from BMI, "Body Mass Index (BMI)", in
+      2016-2018 (BMI >= 30), and from BMICAT_A, "Categorical Body Mass Index, Public Use", code 4 "Obese", from 2019.
+      The cutpoint is NCHS's ("obese is BMI >= 30"). BMI is from self-reported height and weight (2019 Survey
+      Description, p. 48).
+    origin: {origin: hand, author: Claude (PublicDataToolkit Task 94), date: "2026-12-08", note: "From both eras' NCHS labels and codes; NCHS states no link across the 2019 redesign (pdt-nhis #5)."}
+
 dimensions:
   wave:
     label: survey year
