@@ -73,6 +73,11 @@ releases:
   kind: wave
   label: NHIS 2016 public-use files (before the 2019 redesign)
   status: current
+  absent:
+  - name: LONELY_A
+    table: samadult
+    source: nhis-2016-samadult-doc
+    note: Not asked in 2016; not in NCHS's 2016 sample adult layout or data file (checked 2026-12-08).
   sources:
   - nhis-2016-samadult-csv
   - nhis-2016-samadult-doc
@@ -142,6 +147,11 @@ releases:
   kind: wave
   label: NHIS 2017 public-use files (before the 2019 redesign)
   status: current
+  absent:
+  - name: LONELY_A
+    table: samadult
+    source: nhis-2017-samadult-doc
+    note: Not asked in 2017; not in NCHS's 2017 sample adult layout or data file (checked 2026-12-08).
   sources:
   - nhis-2017-samadult-csv
   - nhis-2017-samadult-doc
@@ -211,6 +221,11 @@ releases:
   kind: wave
   label: NHIS 2018 public-use files (before the 2019 redesign)
   status: current
+  absent:
+  - name: LONELY_A
+    table: samadult
+    source: nhis-2018-samadult-doc
+    note: Not asked in 2018; not in NCHS's 2018 sample adult layout or data file (checked 2026-12-08).
   sources:
   - nhis-2018-samadult-csv
   - nhis-2018-samadult-doc
@@ -281,6 +296,11 @@ releases:
   kind: wave
   label: NHIS 2019 sample adult public-use file (after the 2019 redesign)
   status: current
+  absent:
+  - name: LONELY_A
+    table: adult
+    source: nhis-2019-adult-doc
+    note: Not asked in 2019; not in NCHS's 2019 sample adult codebook or data file (checked 2026-12-08).
   sources:
   - nhis-2019-adult-csv
   - nhis-2019-adult-doc
@@ -316,6 +336,11 @@ releases:
   kind: wave
   label: NHIS 2020 sample adult public-use file (after the 2019 redesign)
   status: current
+  absent:
+  - name: LONELY_A
+    table: adult
+    source: nhis-2020-adult-doc
+    note: Not asked in 2020; not in NCHS's 2020 sample adult codebook or data file (checked 2026-12-08).
   sources:
   - nhis-2020-adult-csv
   - nhis-2020-adult-doc
@@ -350,6 +375,11 @@ releases:
   kind: wave
   label: NHIS 2021 sample adult public-use file (after the 2019 redesign)
   status: current
+  absent:
+  - name: LONELY_A
+    table: adult
+    source: nhis-2021-adult-doc
+    note: Not asked in 2021; not in NCHS's 2021 sample adult codebook or data file (checked 2026-12-08).
   sources:
   - nhis-2021-adult-csv
   - nhis-2021-adult-doc
@@ -384,6 +414,11 @@ releases:
   kind: wave
   label: NHIS 2022 sample adult public-use file (after the 2019 redesign)
   status: current
+  absent:
+  - name: LONELY_A
+    table: adult
+    source: nhis-2022-adult-doc
+    note: Not asked in 2022; not in NCHS's 2022 sample adult codebook or data file (checked 2026-12-08).
   sources:
   - nhis-2022-adult-csv
   - nhis-2022-adult-doc
@@ -418,6 +453,11 @@ releases:
   kind: wave
   label: NHIS 2023 sample adult public-use file (after the 2019 redesign)
   status: current
+  absent:
+  - name: LONELY_A
+    table: adult
+    source: nhis-2023-adult-doc
+    note: Not asked in 2023; not in NCHS's 2023 sample adult codebook or data file (checked 2026-12-08).
   sources:
   - nhis-2023-adult-csv
   - nhis-2023-adult-doc
