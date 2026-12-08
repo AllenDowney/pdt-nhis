@@ -50,18 +50,20 @@ terms:
 pooling:
   text: 'Concatenate the years and divide each sample weight by the number of years pooled; "The new sampling
     weight variable MUST account for number of years of data pooled". PSTRAT and PPSU are used as they are for each
-    year. Pooling 2020 with 2019 takes 2020''s partial weight WTSA_P, in a separate file not in pdt-nhis, in place of
-    WTFA_A (2021 Survey Description, Table 6). For 2016-2018, the 2018 Survey Description (Appendix IV) gives the same
-    division and treats years pooled within one sample design period "like a single year of data with a larger sample
-    size" for variance estimation. Files are merged within each year before years are pooled.'
-  source: nhis-2024-survey-description
-  location: '"Applying Sample Weight and Variance Estimation Variables in Analysis", Table 6 and Scenario 1 (pages
-    47-48)'
+    year: a new sample design began in 2025, and analysts "combining or pooling public-use NHIS data files with prior
+    years since 2019 do not need to modify the stratum variable". Pooling 2020 with 2019 takes 2020''s partial weight
+    WTSA_P, in a separate file not in pdt-nhis, in place of WTFA_A (2021 Survey Description, Table 6). For 2016-2018,
+    the 2018 Survey Description (Appendix IV) gives the same division and treats years pooled within one sample design
+    period "like a single year of data with a larger sample size" for variance estimation. Files are merged within
+    each year before years are pooled.'
+  source: nhis-2025-survey-description
+  location: '"Variance Estimation" (pages 35 and 47), and "Applying Sample Weight and Variance Estimation Variables
+    in Analysis", Table 7 and Scenario 1 (pages 50-51)'
 dimensions:
   wave:
     label: survey year
     note: 'Each release is one survey year, interviewed continuously through the year. In 2019 NCHS redesigned the
-      questionnaire and the files: 2016-2018 have separate sample adult, person and family files; 2019-2024 have
+      questionnaire and the files: 2016-2018 have separate sample adult, person and family files; 2019-2025 have
       one sample adult file. After 2019 much content rotates, so some variables appear only in some years.'
 releases:
 - id: '2016'
@@ -477,3 +479,39 @@ releases:
         pooled. POVRATTC_A and RATCAT_A use imputed family income where it is missing (IMPINCFLG_A marks
         which); NCHS''s separate imputed income files hold 10 multiply imputed values, which pdt-nhis
         doesn''t include.'
+- id: '2025'
+  kind: wave
+  label: NHIS 2025 sample adult public-use file (new sample design)
+  status: current
+  sources:
+  - nhis-2025-adult-csv
+  - nhis-2025-adult-doc
+  - nhis-2025-survey-description
+  tables:
+  - id: adult
+    label: 'Sample adult file: one adult per household'
+    description: One row per sample adult. From 2019 NCHS selects one adult per household; in 2016-2018 it
+      selected one adult per family, so the sample adults before and after the redesign aren't chosen the
+      same way.
+    sources:
+    - nhis-2025-adult-csv
+    - nhis-2025-adult-doc
+    key:
+    - HHX
+    design:
+      weights:
+      - WTFA_A
+      strata: PSTRAT
+      psu: PPSU
+      note: 'PSTRAT and PPSU are simplified versions of the design variables, "required to properly estimate variances"
+        (Survey Description, "Variance Estimation"); NCHS''s example: svyset [pweight=wtfa_a], strata(pstrat) psu(ppsu).
+        2025 is the first year of a new sample design based on the 2020 Census, a stratified two-stage sample; in
+        this file PSTRAT is 201-246 (2024: 100-151) and PPSU is renumbered, and NCHS says public-file users pooling
+        2025 with years since 2019 "do not need to modify the stratum variable". Data collection paused from
+        October 1 to November 16, 2025, during the lapse in appropriations; October and November cases were
+        interviewed late, and NCHS completed 24,215 sample adult interviews (2024: 32,629). The weighting adds
+        household size to the raking in 2025; NCHS says its changes to nonresponse adjustment and calibration
+        "have the potential to impact comparisons of the weighted survey estimates over time" (2025 Survey
+        Description, Weighting). To pool years, NCHS divides the weight by the number of years pooled.
+        POVRATTC_A and RATCAT_A use imputed family income where it is missing (IMPINCFLG_A marks which); NCHS''s
+        separate imputed income files hold 10 multiply imputed values, which pdt-nhis doesn''t include.'

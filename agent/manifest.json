@@ -1,6 +1,6 @@
 {
  "pdt_version": "0.5.0",
- "inputs_sha256": "021d4bc13486abd6d97fac0fe2c1924e807ba68ad1879d1d5af3a065153c6817",
+ "inputs_sha256": "4a6bb845952f3f13195eaf6799880de042f1cbfcd1dc735f9d86f45c20b3994d",
  "generator_sha256": "276a2da125e2647666ed14e612f61b59be0d6f81dacd0925714bc994e39c11ca",
  "dataset": "nhis",
  "max_tokens": 20000,
@@ -514,14 +514,48 @@
      "tokens": 1603
     }
    ]
+  },
+  {
+   "kind": "table",
+   "title": "Release 2025, table adult",
+   "basis": "every variable in the table",
+   "full_records": [
+    "metadata/releases/2025/adult/variables.jsonl"
+   ],
+   "completeness": "complete",
+   "filter": {
+    "release": "2025",
+    "table": "adult"
+   },
+   "releases": [
+    "2025"
+   ],
+   "n_in_scope": 22,
+   "rule_versions": {},
+   "notes": [],
+   "count": 22,
+   "files": [
+    {
+     "path": "shards/table/2025-adult.jsonl",
+     "form": "jsonl",
+     "variables": 22,
+     "tokens": 7810
+    },
+    {
+     "path": "shards/table/2025-adult.txt",
+     "form": "txt",
+     "variables": 22,
+     "tokens": 1233
+    }
+   ]
   }
  ],
  "release_shards": 12,
  "across_releases": [
   {
    "path": "variables.txt",
-   "variables": 63,
-   "tokens": 2962
+   "variables": 67,
+   "tokens": 3196
   }
  ],
  "using": [

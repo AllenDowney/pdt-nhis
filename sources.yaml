@@ -525,6 +525,48 @@ sources:
   fetched_on: '2026-11-19'
   sha256: d8460727fadc112385e974bacd429930c3558b10f568e5251d150ce9b7b827d9
   bytes: 1980907
+- id: nhis-2025-adult-csv
+  title: NHIS 2025 sample adult file, CSV
+  kind: data
+  format: csv
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NHIS/2025/adult25csv.zip
+  path: data/raw/2025/adult25csv.zip
+  releases:
+  - '2025'
+  redistribution: ship
+  acquisition: automated
+  fetched_on: '2026-12-08'
+  sha256: 94d5477ffc3a03e292a3000da8eb5ad71626ae8032bbaa98c9711b7a3b572570
+  bytes: 3579199
+- id: nhis-2025-adult-doc
+  title: NHIS 2025 sample adult codebook, with frequencies
+  kind: codebook
+  format: pdf
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2025/Adult-codebook.pdf
+  path: data/raw/2025/adult-codebook.pdf
+  releases:
+  - '2025'
+  redistribution: ship
+  acquisition: automated
+  fetched_on: '2026-12-08'
+  sha256: f3befef4622d031ca6ed701a72f7854ef9c2d69ab9782bdd4896016cb0d06373
+  bytes: 16554549
+  note: Read as text with pdftotext -layout into data/interim/<year>/ by build/build_records.py. NCHS names it
+    Adult-codebook.pdf from 2025 (adult-codebook.pdf before); saved under the earlier name, which the build reads.
+- id: nhis-2025-survey-description
+  title: NHIS 2025 survey description (design and variance estimation)
+  kind: other
+  format: pdf
+  url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2025/srvydesc-508.pdf
+  path: data/raw/2025/srvydesc-508.pdf
+  releases:
+  - '2025'
+  redistribution: ship
+  acquisition: automated
+  fetched_on: '2026-12-08'
+  sha256: d8a8cc998bcdef46d4408eaaf275373702131042f49efad9b28e1c87dcf2106c
+  bytes: 2060384
+  note: Its Data User Agreement (page 9) is the one dataset.yaml's terms quote, unchanged (checked 2026-12-08).
 - id: nhis-2019-redesign-evaluation
   title: Preliminary Evaluation of the Impact of the 2019 NHIS Questionnaire Redesign and Weighting Adjustments
     on Early Release Program Estimates (NCHS, September 2020)

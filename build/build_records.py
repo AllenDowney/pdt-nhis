@@ -1,4 +1,4 @@
-"""Build the NHIS slice's records from NCHS's documentation and CSV files, 2016-2024.
+"""Build the NHIS slice's records from NCHS's documentation and CSV files, 2016-2025.
 
 Usage:
     python build/build_records.py          (make build sets PYTHONPATH for pdt)
@@ -52,7 +52,7 @@ INTERIM = ROOT / "data" / "interim"
 META = ROOT / "metadata"
 DATASET = "nhis"
 RULE_VERSION = "0.2"   # 0.2 (2026-11-29): "<x> status unknown" is unknown; plainer notes
-LINK_RULE, LINK_RULE_VERSION = "nhis_identical_documentation", "0.1"
+LINK_RULE, LINK_RULE_VERSION = "nhis_identical_documentation", "0.2"   # 0.2 (2026-12-08): "SA" read as "Sample Adult"
 EVALUATION = "nhis-2019-redesign-evaluation"
 
 
@@ -279,8 +279,13 @@ def set_flags(records, entries, spec, release):
 
 # ---------------------------------------------------------------- links
 
+# NCHS abbreviates "Sample Adult" as "SA" in some years' labels (2024: "SA family poverty ratio"; 2025: "Sample
+# Adult family poverty ratio"); the rule reads them as the same words.
+SA = re.compile(r"\bSA(?='s\b|\b)")
+
+
 def documentation(rec):
-    return {"label": rec.get("label", ""), "universe": rec.get("universe", ""),
+    return {"label": SA.sub("Sample Adult", rec.get("label", "")), "universe": rec.get("universe", ""),
             # 2024's codebook puts "* " before some sentences: a marker, not wording
             "questions": " | ".join(re.sub(r"(^|(?<=\s))\*\s+", "", q["text"]) for q in rec.get("questions", [])),
             "codes": {v["code"]: v["label"] for v in rec.get("values", [])},
@@ -290,7 +295,7 @@ def documentation(rec):
 def rule_link(a, b):
     """Rule nhis_identical_documentation: compare two releases' records of one name, within an era.
     Text differences that pdt.compare calls text_only or reference_only aren't changes, nor is a
-    "* " marker before a question's sentences (2024's codebook adds them)."""
+    "* " marker before a question's sentences (2024's codebook adds them), nor "SA" for "Sample Adult" (0.2)."""
     da, db = documentation(a), documentation(b)
     relations, notes = [], []
     for field, relation in (("label", "labels_changed"), ("questions", "wording_changed"), ("universe", "universe_changed")):
@@ -329,11 +334,15 @@ def build_links(spec, records):
                       "origin": {"origin": "publisher", "source": pl.get("source", EVALUATION), "location": pl["location"],
                                  "note": f"Quote: {pl['quote']}"}, "note": " ".join(pl["note"].split())})
         lines.append(f"- `{a['name']}` {a['release']} -> `{b['name']}` {b['release']}: {', '.join(pl['relations'])} (NCHS)")
+    stated = {(pl["from"]["release"], pl["from"]["table"], pl["from"]["name"], pl["to"]["release"])
+              for pl in spec.get("publisher_links", [])}
     for era in spec["eras"].values():
         for table, t in era["tables"].items():
             for name in t["variables"]:
                 present = [r for r in era["releases"] if (r, table, name) in records]
                 for ra, rb in zip(present, present[1:]):
+                    if (ra, table, name, rb) in stated:   # NCHS states this link (publisher_links)
+                        continue
                     a, b = records[(ra, table, name)], records[(rb, table, name)]
                     relations, notes = rule_link(a, b)
                     link = {"from": ref(a), "to": ref(b), "relations": relations,

@@ -2,7 +2,7 @@
 
 Metadata for the [National Health Interview Survey (NHIS)](https://www.cdc.gov/nchs/nhis/index.html), built to the [PublicDataToolkit](https://github.com/AllenDowney/PublicDataToolkit) standard.
 
-**Status:** selected variables, about 25, from the sample adult files for 2016–2024, with the person and family files for 2016–2018 (231 records).
+**Status:** selected variables, about 25, from the sample adult files for 2016–2025, with the person and family files for 2016–2018 (253 records).
 
 <!-- The sections below are required, in this order (STANDARD.md §2.3; pdt check C11). Replace each placeholder. -->
 
@@ -13,7 +13,7 @@ NCHS's annual household interview survey of the health of the US civilian nonins
 | Years | Files | Documentation |
 |---|---|---|
 | 2016–2018 | sample adult, person and family files (tables `samadult`, `person`, `family`) | each file's "Variable layout" PDF |
-| 2019–2024 | one sample adult file (table `adult`) | the sample adult codebook PDF |
+| 2019–2025 | one sample adult file (table `adult`) | the sample adult codebook PDF |
 
 The variables are the design (weight, strata, PSU, year), demographics (sex, age, Hispanic origin and race, education, marital status, family income), and outcomes: self-rated health, the K6 distress items, depression and anxiety, PHQ-8 and GAD-7 categories, sleep, social support, loneliness, smoking, drinking and BMI. After 2019 much of this content rotates, so some variables appear only in some years; `build/slice.yaml` lists them.
 

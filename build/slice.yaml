@@ -5,7 +5,7 @@
 # - 2016-2018: the sample adult file, plus the person and family files for
 #   self-rated health, education and family income; documented by each file's
 #   "Variable layout" PDF.
-# - 2019-2024: one sample adult file; documented by its codebook PDF.
+# - 2019-2025: one sample adult file; documented by its codebook PDF.
 # After 2019 much content rotates: a variable is built only in the years its
 # file has it.
 
@@ -63,7 +63,7 @@ eras:
           INCGRP5: ordinal
           RAT_CAT5: ordinal
   post:
-    releases: ["2019", "2020", "2021", "2022", "2023", "2024"]
+    releases: ["2019", "2020", "2021", "2022", "2023", "2024", "2025"]
     format: codebook
     tables:
       adult:
@@ -102,6 +102,19 @@ eras:
           DRKSTAT_A: categorical
           SUPPORT_A: ordinal
           LONELY_A: ordinal
+
+# 2025 (Claude, PublicDataToolkit Task 94, 2026-12-08; origin: hand, from NCHS's 2025 codebook and Survey
+# Description). Same slice as 2024. What changed in the slice's variables:
+# - EDUCP_A: code 00 (Never attended/kindergarten only) is merged into 01, relabeled "Grade 0-11". The
+#   codebook shows it; the Survey Description doesn't mention it. The rule link records codes_changed, labels_changed.
+# - POVRATTC_A: the top code moves from 11.00+ to 12.00+ (range 0.00-11.99). The rule link records codes_changed.
+# - PSTRAT, PPSU: relabeled "Annual Public Variance Stratum/PSU" for the new 2020-Census sample design (2025 on).
+#   PSTRAT is 201-246 (2024: 100-151); PPSU is renumbered (125001-200424). NCHS: pooling public files from 2025
+#   with years since 2019 needs no change to the stratum.
+# - Rotating content: SAD_A ... WORTHLESS_A, K6SPD_A, SLPHOURS_A and DRKSTAT_A aren't in 2025's file;
+#   PHQCAT_A and GADCAT_A are back (last in 2022).
+# - New in 2025 and not in the slice (Task 94 asks only for a list): SCONNECT1_A-SCONNECT4_A, WPHSOCFC_A,
+#   PARENTCON1_A.
 
 # What an imputation flag flags, when its own entry doesn't say (rule nhis_flag_from_sources):
 # IMPINCFLG_A, "Imputed SA family income imputation flag", flags the slice's variables whose
@@ -150,6 +163,25 @@ publisher_links:
     note: >
       EDUC_A's codes 10 (professional school degree) and 11 (doctoral degree) become EDUCP_A's
       code 10, relabeled "Professional School or Doctoral degree"; codes 0-9 and 97-99 are the same.
+  - from: {release: "2024", table: adult, name: PSTRAT}
+    to: {release: "2025", table: adult, name: PSTRAT}
+    relations: [labels_changed, codes_changed]
+    source: nhis-2025-survey-description
+    location: "What's New in 2025?, p. 10"
+    quote: "Starting in 2025, a modified sample design based on the 2020 Census that uses a stratified, two-stage sample was implemented."
+    note: >
+      A new sample design, so a new set of strata: PSTRAT is 100-151 in 2024 and 201-246 in 2025 (counted in the
+      data, 2026-12-08), so the values don't overlap. NCHS says analysts pooling public-use files from 2025 with
+      years since 2019 "do not need to account for the different sample design in variance estimation".
+  - from: {release: "2024", table: adult, name: PPSU}
+    to: {release: "2025", table: adult, name: PPSU}
+    relations: [labels_changed, codes_changed]
+    source: nhis-2025-survey-description
+    location: "What's New in 2025?, p. 10"
+    quote: "Primary sampling units (PSUs) were selected during the first stage with household units drawn annually at the second stage."
+    note: >
+      The 2025 design selected new PSUs, and PPSU is renumbered: 1-153 in 2024, 125001-200424 in 2025 (counted in
+      the data, 2026-12-08). A PSU is identified within its stratum (PSTRAT).
 
 # Roles (STANDARD §4.1) that rule nhis_role can't read from the documentation (Claude, PublicDataToolkit Task 82,
 # 2026-12-02).

@@ -1,6 +1,6 @@
 {
  "pdt_version": "0.5.0",
- "inputs_sha256": "021d4bc13486abd6d97fac0fe2c1924e807ba68ad1879d1d5af3a065153c6817",
+ "inputs_sha256": "4a6bb845952f3f13195eaf6799880de042f1cbfcd1dc735f9d86f45c20b3994d",
  "generator_sha256": "276a2da125e2647666ed14e612f61b59be0d6f81dacd0925714bc994e39c11ca",
  "dataset": "nhis",
  "spec": "0.1.0",
@@ -14,6 +14,7 @@
   "2022.yaml",
   "2023.yaml",
   "2024.yaml",
+  "2025.yaml",
   "LOSSES.md"
  ],
  "losses": {
@@ -26,7 +27,7 @@
    "open_ranges": 1,
    "numeric_code_labels": 18,
    "missing_codes": 33,
-   "links": 170
+   "links": 192
   },
   "2017": {
    "release_version": 1,
@@ -37,7 +38,7 @@
    "open_ranges": 1,
    "numeric_code_labels": 18,
    "missing_codes": 33,
-   "links": 170
+   "links": 192
   },
   "2018": {
    "release_version": 1,
@@ -48,7 +49,7 @@
    "open_ranges": 1,
    "numeric_code_labels": 20,
    "missing_codes": 39,
-   "links": 170
+   "links": 192
   },
   "2019": {
    "release_version": 1,
@@ -59,7 +60,7 @@
    "open_ranges": 1,
    "numeric_code_labels": 15,
    "missing_codes": 29,
-   "links": 170
+   "links": 192
   },
   "2020": {
    "release_version": 1,
@@ -70,7 +71,7 @@
    "open_ranges": 1,
    "numeric_code_labels": 15,
    "missing_codes": 34,
-   "links": 170
+   "links": 192
   },
   "2021": {
    "release_version": 1,
@@ -81,7 +82,7 @@
    "open_ranges": 1,
    "numeric_code_labels": 21,
    "missing_codes": 49,
-   "links": 170
+   "links": 192
   },
   "2022": {
    "release_version": 1,
@@ -92,7 +93,7 @@
    "open_ranges": 1,
    "numeric_code_labels": 16,
    "missing_codes": 33,
-   "links": 170
+   "links": 192
   },
   "2023": {
    "release_version": 1,
@@ -103,7 +104,7 @@
    "open_ranges": 1,
    "numeric_code_labels": 13,
    "missing_codes": 27,
-   "links": 170
+   "links": 192
   },
   "2024": {
    "release_version": 1,
@@ -114,7 +115,18 @@
    "open_ranges": 1,
    "numeric_code_labels": 23,
    "missing_codes": 56,
-   "links": 170
+   "links": 192
+  },
+  "2025": {
+   "release_version": 1,
+   "variables": 22,
+   "untyped": 4,
+   "availability": 22,
+   "provenance_fields": 149,
+   "open_ranges": 1,
+   "numeric_code_labels": 17,
+   "missing_codes": 35,
+   "links": 192
   }
  }
 }

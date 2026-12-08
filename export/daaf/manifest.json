@@ -1,11 +1,11 @@
 {
  "pdt_version": "0.5.0",
- "inputs_sha256": "021d4bc13486abd6d97fac0fe2c1924e807ba68ad1879d1d5af3a065153c6817",
+ "inputs_sha256": "4a6bb845952f3f13195eaf6799880de042f1cbfcd1dc735f9d86f45c20b3994d",
  "generator_sha256": "52e398b9b4f405ba03165f2a198c39805664d37478cc7cb8aa3c0e129fa6c0a1",
  "dataset": "nhis",
  "skill": "health-data-source-nhis",
  "authored": "2026-11-20",
- "date": "2026-12-03",
+ "date": "2026-12-08",
  "repo_url": "https://github.com/AllenDowney/pdt-nhis",
  "agent_copy": "all",
  "files": [
@@ -42,6 +42,8 @@
   "health-data-source-nhis/references/agent/shards/table/2023-adult.txt",
   "health-data-source-nhis/references/agent/shards/table/2024-adult.jsonl",
   "health-data-source-nhis/references/agent/shards/table/2024-adult.txt",
+  "health-data-source-nhis/references/agent/shards/table/2025-adult.jsonl",
+  "health-data-source-nhis/references/agent/shards/table/2025-adult.txt",
   "health-data-source-nhis/references/agent/variables.txt",
   "health-data-source-nhis/references/analytical-context.md",
   "health-data-source-nhis/references/coded-values.md",
