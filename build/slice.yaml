@@ -102,6 +102,14 @@ eras:
           DRKSTAT_A: categorical
           SUPPORT_A: ordinal
           LONELY_A: ordinal
+          SCONNECT1_A: ordinal
+          SCONNECT2_A: ordinal
+          SCONNECT3_A: ordinal
+          SCONNECT4_A: ordinal
+          WPHSOCFC_A: ordinal
+          PARENTCON1_A: ordinal
+          PCNT18UPTC: ordinal
+          PCNTLT18TC: ordinal
 
 # 2025 (Claude, PublicDataToolkit Task 94, 2026-12-08; origin: hand, from NCHS's 2025 codebook and Survey
 # Description). Same slice as 2024. What changed in the slice's variables:
@@ -113,8 +121,12 @@ eras:
 #   with years since 2019 needs no change to the stratum.
 # - Rotating content: SAD_A ... WORTHLESS_A, K6SPD_A, SLPHOURS_A and DRKSTAT_A aren't in 2025's file;
 #   PHQCAT_A and GADCAT_A are back (last in 2022).
-# - New in 2025 and not in the slice (Task 94 asks only for a list): SCONNECT1_A-SCONNECT4_A, WPHSOCFC_A,
-#   PARENTCON1_A.
+# - New in 2025: SCONNECT1_A-SCONNECT4_A, WPHSOCFC_A, PARENTCON1_A (added for pdt-nhis #4, 2026-12-08).
+#   PARENTCON2_A and PARENTCON3_A follow PARENTCON1_A and aren't in the slice.
+# Living alone (pdt-nhis #4): NCHS's file has no living-alone variable. It has the household counts
+# PCNT18UPTC (persons 18+, top-coded 3+) and PCNTLT18TC (persons under 18, top-coded 3+), added to the
+# slice; a sample adult lives alone when PCNT18UPTC is 1 and PCNTLT18TC is 0. PCNTADLT_A counts the
+# sample adult's family, not the household, so it isn't the measure.
 
 # What an imputation flag flags, when its own entry doesn't say (rule nhis_flag_from_sources):
 # IMPINCFLG_A, "Imputed SA family income imputation flag", flags the slice's variables whose
@@ -188,3 +200,39 @@ publisher_links:
 roles:
   SEX_A: {role: recode, note: "NCHS's 2023 and 2024 codebooks mark SEX_A a recode; the 2019-2022 codebooks don't say, and the variable is the same"}
   AGEP_A: {role: recode, note: "NCHS's 2023 and 2024 codebooks mark AGEP_A a recode (top-coded age); the 2019-2022 codebooks don't say"}
+
+# Derived variables (STANDARD.md §5.7), for pdt-nhis #5 (Claude, PublicDataToolkit Task 94, 2026-12-08). make data
+# computes them from NCHS's variables in the same release (pdt.derive); the build writes each record to
+# metadata/releases/<release>/<table>/derived_variables.jsonl. Names end with _H (dataset.yaml naming.derived_suffix).
+# BMI is from self-reported height and weight in every year: NCHS's 2019 Survey Description (p. 48): "Sample adults
+# were asked to self-report their height and weight". The 2016-2018 BMI is continuous and 2019-2025's public file
+# has only the category BMICAT_A, so no link joins them; OBESE_H is one flag in both, and the concept `obese`
+# (dataset.yaml) gathers it.
+derived_author: Claude (PublicDataToolkit Task 94)
+derived_date: "2026-12-08"
+derived:
+  - name: OBESE_H
+    table: adult
+    label: Obese, BMI 30 or more, from self-reported height and weight (derived)
+    measure: categorical
+    codes: {1: "Obese (BMI 30 or more)", 0: "Not obese (BMI under 30)"}
+    by_release:
+      - releases: ["2019", "2020", "2021", "2022", "2023", "2024", "2025"]
+        recipe: {op: compare, input: BMICAT_A, test: "==", value: 4}
+        origin: publisher
+        note: >-
+          BMICAT_A code 4 is "Obese"; NCHS's codebook note: "obese is BMI >= 30". Code 9 (Unknown) passes through.
+  - name: OBESE_H
+    table: samadult
+    label: Obese, BMI 30 or more, from self-reported height and weight (derived)
+    measure: categorical
+    codes: {1: "Obese (BMI 30 or more)", 0: "Not obese (BMI under 30)"}
+    by_release:
+      - releases: ["2016", "2017", "2018"]
+        recipe: {op: compare, input: BMI, test: ">=", value: 3000}
+        origin: hand
+        note: >-
+          BMI is stored with two implied decimals (3000 is 30.00), so the threshold is 3000. 30 or more is NCHS's
+          cutpoint for obese in BMICAT_A from 2019 ("obese is BMI >= 30"); the 2016-2018 layouts give no category.
+          9995 (99.95+) counts as obese; 9999 (Unknown) passes through.
+

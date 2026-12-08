@@ -2,7 +2,7 @@
 
 Metadata for the [National Health Interview Survey (NHIS)](https://www.cdc.gov/nchs/nhis/index.html), built to the [PublicDataToolkit](https://github.com/AllenDowney/PublicDataToolkit) standard.
 
-**Status:** selected variables, about 25, from the sample adult files for 2016–2025, with the person and family files for 2016–2018 (253 records).
+**Status:** selected variables, about 35, from the sample adult files for 2016–2025, with the person and family files for 2016–2018 (273 records, and one derived variable, OBESE_H).
 
 <!-- The sections below are required, in this order (STANDARD.md §2.3; pdt check C11). Replace each placeholder. -->
 

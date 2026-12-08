@@ -1,6 +1,6 @@
 {
  "pdt_version": "0.5.0",
- "inputs_sha256": "4a6bb845952f3f13195eaf6799880de042f1cbfcd1dc735f9d86f45c20b3994d",
+ "inputs_sha256": "27fd29f83cd7f3dc1415b70d1923ddd5402e7a940956c9c0903344446fe54c3d",
  "generator_sha256": "276a2da125e2647666ed14e612f61b59be0d6f81dacd0925714bc994e39c11ca",
  "dataset": "nhis",
  "spec": "0.1.0",
@@ -20,113 +20,113 @@
  "losses": {
   "2016": {
    "release_version": 1,
-   "variables": 31,
+   "variables": 32,
    "untyped": 4,
    "availability": 31,
-   "provenance_fields": 208,
+   "provenance_fields": 210,
    "open_ranges": 1,
-   "numeric_code_labels": 18,
-   "missing_codes": 33,
-   "links": 192
+   "numeric_code_labels": 19,
+   "missing_codes": 34,
+   "links": 204
   },
   "2017": {
    "release_version": 1,
-   "variables": 31,
+   "variables": 32,
    "untyped": 4,
    "availability": 31,
-   "provenance_fields": 208,
+   "provenance_fields": 210,
    "open_ranges": 1,
-   "numeric_code_labels": 18,
-   "missing_codes": 33,
-   "links": 192
+   "numeric_code_labels": 19,
+   "missing_codes": 34,
+   "links": 204
   },
   "2018": {
    "release_version": 1,
-   "variables": 33,
+   "variables": 34,
    "untyped": 4,
    "availability": 33,
-   "provenance_fields": 222,
+   "provenance_fields": 224,
    "open_ranges": 1,
-   "numeric_code_labels": 20,
-   "missing_codes": 39,
-   "links": 192
+   "numeric_code_labels": 21,
+   "missing_codes": 40,
+   "links": 204
   },
   "2019": {
    "release_version": 1,
-   "variables": 20,
+   "variables": 23,
    "untyped": 4,
-   "availability": 20,
-   "provenance_fields": 134,
+   "availability": 22,
+   "provenance_fields": 150,
    "open_ranges": 1,
-   "numeric_code_labels": 15,
-   "missing_codes": 29,
-   "links": 192
+   "numeric_code_labels": 18,
+   "missing_codes": 32,
+   "links": 204
   },
   "2020": {
    "release_version": 1,
-   "variables": 21,
+   "variables": 24,
    "untyped": 4,
-   "availability": 21,
-   "provenance_fields": 142,
+   "availability": 23,
+   "provenance_fields": 158,
    "open_ranges": 1,
-   "numeric_code_labels": 15,
-   "missing_codes": 34,
-   "links": 192
+   "numeric_code_labels": 18,
+   "missing_codes": 37,
+   "links": 204
   },
   "2021": {
    "release_version": 1,
-   "variables": 26,
+   "variables": 29,
    "untyped": 4,
-   "availability": 26,
-   "provenance_fields": 176,
+   "availability": 28,
+   "provenance_fields": 192,
    "open_ranges": 1,
-   "numeric_code_labels": 21,
-   "missing_codes": 49,
-   "links": 192
+   "numeric_code_labels": 24,
+   "missing_codes": 52,
+   "links": 204
   },
   "2022": {
    "release_version": 1,
-   "variables": 22,
+   "variables": 25,
    "untyped": 4,
-   "availability": 22,
-   "provenance_fields": 149,
+   "availability": 24,
+   "provenance_fields": 165,
    "open_ranges": 1,
-   "numeric_code_labels": 16,
-   "missing_codes": 33,
-   "links": 192
+   "numeric_code_labels": 19,
+   "missing_codes": 36,
+   "links": 204
   },
   "2023": {
    "release_version": 1,
-   "variables": 18,
+   "variables": 21,
    "untyped": 4,
-   "availability": 18,
-   "provenance_fields": 122,
+   "availability": 20,
+   "provenance_fields": 138,
    "open_ranges": 1,
-   "numeric_code_labels": 13,
-   "missing_codes": 27,
-   "links": 192
+   "numeric_code_labels": 16,
+   "missing_codes": 30,
+   "links": 204
   },
   "2024": {
    "release_version": 1,
-   "variables": 29,
+   "variables": 32,
    "untyped": 4,
-   "availability": 29,
-   "provenance_fields": 200,
+   "availability": 31,
+   "provenance_fields": 216,
    "open_ranges": 1,
-   "numeric_code_labels": 23,
-   "missing_codes": 56,
-   "links": 192
+   "numeric_code_labels": 26,
+   "missing_codes": 59,
+   "links": 204
   },
   "2025": {
    "release_version": 1,
-   "variables": 22,
+   "variables": 31,
    "untyped": 4,
-   "availability": 22,
-   "provenance_fields": 149,
+   "availability": 30,
+   "provenance_fields": 207,
    "open_ranges": 1,
-   "numeric_code_labels": 17,
-   "missing_codes": 35,
-   "links": 192
+   "numeric_code_labels": 26,
+   "missing_codes": 56,
+   "links": 204
   }
  }
 }

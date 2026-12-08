@@ -59,6 +59,9 @@ pooling:
   source: nhis-2025-survey-description
   location: '"Variance Estimation" (pages 35 and 47), and "Applying Sample Weight and Variance Estimation Variables
     in Analysis", Table 7 and Scenario 1 (pages 50-51)'
+# Names this repository defines end with _H (STANDARD.md §5.7): OBESE_H, for pdt-nhis #5 (2026-12-08).
+naming:
+  derived_suffix: _H
 dimensions:
   wave:
     label: survey year
