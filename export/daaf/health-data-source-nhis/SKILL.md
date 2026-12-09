@@ -16,7 +16,7 @@ metadata:
   data-provenance: "real"
   pdt-version: "0.6.0"
   pdt-inputs-sha256: "4fca6baa39f70ab59487e5c06305bcdb575a4dca1119297cf9c33b845d706ff8"
-  pdt-generator-sha256: "5ddcbe9e5101b81f9bd83a8fc6746362aa0411e17d46df9e879a39892f0d97cc"
+  pdt-generator-sha256: "509e2664fb8e008f017b2f94de6b9dd3141ec4aa7f7e5e907a0a090db6d02320"
   pdt-standard-version: "0.1"
   pdt-terms: "metadata ship, documentation ship, data ship, llm_processing allowed; reviewed 2026-11-29; https://www.cdc.gov/nchs/policy/data-user-agreement.html"
   pdt-license: "CC-BY-4.0 for this repository's metadata and generated views; the publisher's terms apply to its data and documentation"
@@ -101,7 +101,7 @@ Variable name or topic
 ```
 Code in the publisher's file
 ├─ Listed as valid in the record → an answer
-├─ Listed with missing types (no_answer, refused, dk, unknown) → missing, for that reason
+├─ Listed with missing types (no_answer, dk, refused, unknown) → missing, for that reason
 ├─ Listed as unresolved → not classified; references/data-quality.md
 └─ Not listed → absent from the documentation; references/coded-values.md
 ```
@@ -146,8 +146,8 @@ Shard or search in references/agent/
 | Missing type | Meaning | Records with it |
 |---|---|---|
 | `no_answer` | No answer recorded, reason unknown. | 141 |
-| `refused` | The respondent refused. | 112 |
 | `dk` | The respondent didn't know or couldn't choose. | 112 |
+| `refused` | The respondent refused. | 112 |
 | `unknown` | The source records the value as unknown, as a police report can. | 45 |
 
 ## Data Access
@@ -208,7 +208,7 @@ Each row is a fact the records hold, with where to read it.
 
 | Pitfall | Issue | Solution |
 |---------|-------|----------|
-| Missing codes read as answers | 186 records have codes the documentation marks as missing (no_answer, refused, dk, unknown); in the publisher's file they are numbers like the answers. | The common-format files put them in `<name>__code`; `coded-values.md` lists each set. |
+| Missing codes read as answers | 186 records have codes the documentation marks as missing (no_answer, dk, refused, unknown); in the publisher's file they are numbers like the answers. | The common-format files put them in `<name>__code`; `coded-values.md` lists each set. |
 | Same name, changed meaning | 6 links record a change between releases: codes_changed 6. | `variable-definitions.md`, 'Changes', gives each with its evidence. |
 | Renamed variables | 4 variables have different names in different releases. | `columns.md` puts each on one line, with its names by release. |
 | Same name, not joined | 7 names appear in different releases with no link joining them, e.g. `EDUCP_A`, `HHX`, `OBESE_H`; the records don't say whether they are the same item. | `columns.md` gives each run its own line. |

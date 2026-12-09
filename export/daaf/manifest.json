@@ -1,7 +1,7 @@
 {
  "pdt_version": "0.6.0",
  "inputs_sha256": "4fca6baa39f70ab59487e5c06305bcdb575a4dca1119297cf9c33b845d706ff8",
- "generator_sha256": "5ddcbe9e5101b81f9bd83a8fc6746362aa0411e17d46df9e879a39892f0d97cc",
+ "generator_sha256": "509e2664fb8e008f017b2f94de6b9dd3141ec4aa7f7e5e907a0a090db6d02320",
  "dataset": "nhis",
  "skill": "health-data-source-nhis",
  "authored": "2026-11-20",
